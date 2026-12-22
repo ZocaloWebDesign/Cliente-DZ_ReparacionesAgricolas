@@ -1,0 +1,29 @@
+/* Variante 3: foto luminosa, cielo azul, menú translúcido y título liviano */
+:root{--c-sky:#3E86BC;--c-shade:#1F2415}
+.v3 .hero-media img{filter:saturate(1.15)}
+.v3 .hero-media picture,.v3 .hero-media img{position:relative;z-index:0}
+/* tiñe de azul solo el cielo (arriba) */
+.v3 .hero-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(to bottom,var(--c-sky),color-mix(in srgb,var(--c-sky) 75%,#fff) 30%,#fff 55%)}
+.v3 .hero-media::after{z-index:2;background:linear-gradient(to bottom,transparent 34%,color-mix(in srgb,var(--c-shade) 58%,transparent) 55%,color-mix(in srgb,var(--c-shade) 90%,transparent))}
+
+.v3 .chip{background:none;border:0;padding:0;border-radius:0}
+.v3 .hero--full h1{font:400 clamp(2.5rem,1.4rem + 4.4vw,5rem)/1.02 var(--f-body);font-style:normal;letter-spacing:-.045em}
+.v3 .hero--full h1 em{font-family:var(--f-display);font-style:italic;font-weight:400;color:inherit;letter-spacing:-.05em}
+.v3 .hero .btn--secondary{border:1px solid rgb(255 255 255 / .55);background:rgb(255 255 255 / .1)}
+.v3 .hero .btn{font-weight:var(--fw-2);min-height:52px}
+
+/* header */
+.v3 .top .btn--secondary{font-weight:var(--fw-2)}
+@media (min-width:64rem){
+  .v3 .top .menu ul{background:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .2);box-shadow:none;gap:2px;backdrop-filter:blur(10px)}
+  .v3 .top .menu a{background:rgb(255 255 255 / .12);color:#fff;font-weight:var(--fw-1)}
+  .v3 .top .menu a:hover{background:rgb(255 255 255 / .3)}
+  .v3 .top.solid .menu ul{background:var(--c-surface);border-color:var(--c-line)}
+  .v3 .top.solid .menu a{background:transparent;color:var(--c-ink)}
+  .v3 .top.solid .btn--secondary{border-color:var(--c-line)}
+}
+@media (max-width:39.99rem){
+  .v3 .hero-media::before{height:62%}
+  .v3 .hero-media::after{background:linear-gradient(to bottom,transparent 30%,color-mix(in srgb,var(--c-shade) 75%,transparent) 42%,var(--c-shade) 62%)}
+  .v3 .hero-media{background:var(--c-shade)}
+}
