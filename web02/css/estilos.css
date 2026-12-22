@@ -112,8 +112,26 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero{padding-block:calc(var(--header-h) + var(--s-8)) var(--s-16)}
   .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:var(--s-8)}
   .hero .foto{aspect-ratio:4/5}
-  .hero .foto--hero{aspect-ratio:4/3}
   .hero .lead{font-size:var(--fs-3)}
+}
+
+/* Portada del inicio: la imagen ocupa toda la pantalla; el texto va sobre el velo, sin tapar el logo */
+.hero.hero--full{display:flex;flex-direction:column;min-height:100svh;padding:var(--header-h) 0 var(--s-12)}
+.hero-media{position:relative;flex:1 0 19rem;margin:0}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-media::after{content:"";position:absolute;inset:55% 0 -1px;background:linear-gradient(to bottom,transparent,var(--c-ink))}
+.hero.hero--full .wrap{display:block;position:relative;z-index:1;margin-top:calc(var(--s-4) * -1)}
+.hero--full h1{margin-bottom:var(--s-2)}
+@media (min-width:60rem){
+  .hero.hero--full{position:relative;justify-content:flex-end;min-height:max(100svh,46rem);isolation:isolate}
+  .hero-media{position:absolute;inset:var(--header-h) 0 0;z-index:-1}
+  .hero-media img{object-position:50% 55%}
+  .hero-media::after{inset:0;background:linear-gradient(to bottom,transparent 56%,color-mix(in srgb,var(--c-ink) 74%,transparent) 70%,color-mix(in srgb,var(--c-ink) 92%,transparent))}
+  .hero.hero--full .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s-6);align-items:end;margin-top:0;margin-bottom:calc(var(--s-4) * -1)}
+  .hero--full h1{font-size:clamp(2.75rem,4.4vw,4.25rem);margin:0}
+  .hero--full .lead{font-size:var(--fs-2)}
+  .hero--full .actions{margin-block:var(--s-2) var(--s-1)}
+  .hero--full .note{margin:0}
 }
 
 /* Transición 1: barra de confianza superpuesta al hero */
