@@ -1,0 +1,25 @@
+/* Variante 2: foto oscura de atardecer, menú de texto y título gigante en tres líneas */
+:root{--c-night:#100D08}
+.v2 .hero-media img{filter:brightness(.5) sepia(.45) saturate(1.25) contrast(1.08)}
+.v2 .hero-media::after{background:linear-gradient(to right,color-mix(in srgb,var(--c-night) 78%,transparent),color-mix(in srgb,var(--c-night) 25%,transparent) 75%),linear-gradient(to top,var(--c-night),transparent 60%)}
+
+.v2 .chip{border:0;background:color-mix(in srgb,var(--c-gold) 22%,transparent);color:var(--c-gold);border-radius:var(--radius-pill)}
+.v2 .chip::before{content:"";display:inline-block;margin-right:var(--s-1);vertical-align:.08em;width:.5rem;height:.5rem;border-radius:50%;background:var(--c-gold)}
+.v2 .hero--full h1{font:500 clamp(2.75rem,min(8.6vw,12svh),6.75rem)/1 var(--f-body);font-style:normal;letter-spacing:-.045em;margin-bottom:var(--s-2)}
+.v2 .hero--full h1 em{font-style:normal}
+.v2 .hero .btn{font-weight:var(--fw-2)}
+
+/* header: menú de texto sin pastilla, botón dorado con flecha */
+.v2 .top .btn--secondary{background:var(--c-gold);border-color:var(--c-gold);color:var(--c-ink);font-weight:var(--fw-2)}
+@media (min-width:64rem){
+  .v2 .top .menu ul{background:none;box-shadow:none;padding:0}
+  .v2 .top:not(.solid) .menu a{color:var(--c-bg)}
+  .v2 .top .menu a{font-weight:var(--fw-1)}
+  .v2 .top .menu a:hover{background:none;color:var(--c-gold)}
+  .v2 .top.solid .menu a:hover{color:var(--c-gold-ink)}
+  .v2 .top .btn--arrow .ico{background:var(--c-surface);color:var(--c-ink)}
+}
+@media (max-width:39.99rem){
+  .v2 .hero-media{background:var(--c-night)}
+  .v2 .hero-media::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--c-night) 45%,transparent),transparent 20%,transparent 26%,color-mix(in srgb,var(--c-night) 75%,transparent) 40%,var(--c-night) 62%)}
+}
