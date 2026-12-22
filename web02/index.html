@@ -46,7 +46,7 @@
 }
 </script>
 </head>
-<body data-msg="Hola, quiero mi presupuesto.">
+<body class="home" data-msg="Hola, quiero mi presupuesto.">
 <a class="skip" href="#contenido">Ir al contenido</a>
 
 <header class="top">
@@ -63,7 +63,7 @@
         </ul>
       </div>
     </nav>
-    <a class="btn btn--secondary" href="#contacto" data-wa>Quiero mi presupuesto</a>
+    <a class="btn btn--secondary btn--arrow" href="#contacto" data-wa>Quiero mi presupuesto <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -71,20 +71,16 @@
 <main id="contenido">
 
 <section class="hero hero--full band" aria-labelledby="t-hero">
-  <figure class="hero-media"><picture><source media="(min-width: 60rem)" srcset="img/hero-ancha.webp" width="1100" height="825"><img src="img/hero.webp" width="1100" height="825" alt="DZ Reparaciones Agrícolas: soldador trabajando en el campo, con un tractor al fondo" fetchpriority="high"></picture></figure>
+  <figure class="hero-media"><picture><source media="(max-width: 39.99rem)" srcset="img/hero-celu.webp" width="500" height="525"><img src="img/hero.webp" width="1100" height="825" alt="Soldador trabajando en el campo, con un tractor al fondo" fetchpriority="high"></picture></figure>
   <div class="wrap">
-    <div>
-      <p class="eyebrow">Reparación de embolsadoras y maquinaria agrícola en <span class="pend">[ZONA]</span></p>
-      <h1 id="t-hero">Si es del campo, lo arreglamos.</h1>
+    <p class="chip">Reparación de embolsadoras y maquinaria agrícola en <span class="pend">[ZONA]</span></p>
+    <h1 id="t-hero">Si es del campo,<br><em>lo arreglamos.</em></h1>
+    <p class="lead">Embolsadoras, extractoras, sembradoras, tolvas y todo lo que se rompe en plena campaña. Te decimos qué tiene, cuánto sale y cuándo vuelve a trabajar.</p>
+    <div class="actions">
+      <a class="btn btn--primary btn--arrow" href="#contacto" data-wa>Quiero mi presupuesto <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+      <a class="btn btn--secondary" href="#trabajos">Ver trabajos</a>
     </div>
-    <div>
-      <p class="lead">Embolsadoras, extractoras, sembradoras, tolvas y todo lo que se rompe en plena campaña. Te decimos qué tiene, cuánto sale y cuándo vuelve a trabajar.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="#contacto" data-wa>Quiero mi presupuesto</a>
-        <a class="btn btn--secondary" href="#trabajos">Ver trabajos</a>
-      </div>
-      <p class="note">Mandanos una foto o un audio por WhatsApp con la falla.</p>
-    </div>
+    <p class="note">Mandanos una foto o un audio por WhatsApp con la falla.</p>
   </div>
 </section>
 

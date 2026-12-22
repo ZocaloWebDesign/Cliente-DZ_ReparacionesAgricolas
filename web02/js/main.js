@@ -37,3 +37,13 @@ if ("IntersectionObserver" in window) {
 } else {
   items.forEach(el => el.classList.add("in"));
 }
+
+// Header transparente en la portada: sólido al bajar o con el menú abierto
+const top_ = document.querySelector(".home .top");
+if (top_) {
+  const solid = () => top_.classList.toggle("solid", scrollY > 24 || !!menu?.classList.contains("open"));
+  addEventListener("scroll", solid, { passive: true });
+  document.addEventListener("click", solid);
+  addEventListener("keydown", solid);
+  solid();
+}
