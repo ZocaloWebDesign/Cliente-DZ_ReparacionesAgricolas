@@ -112,6 +112,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero{padding-block:calc(var(--header-h) + var(--s-8)) var(--s-16)}
   .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:var(--s-8)}
   .hero .foto{aspect-ratio:4/5}
+  .hero .foto--hero{aspect-ratio:4/3}
   .hero .lead{font-size:var(--fs-3)}
 }
 
