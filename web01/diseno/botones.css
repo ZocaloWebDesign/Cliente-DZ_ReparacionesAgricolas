@@ -1,0 +1,12 @@
+/* BOTONES — un solo sistema: .btn--primary y .btn--secondary.
+   Un principal por pantalla; mismo texto para la misma acción. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--tap);padding:.75rem 1.75rem;border:var(--bw) solid transparent;border-radius:var(--r);font:inherit;font-weight:var(--fw-3);font-size:var(--fs-2);line-height:1.1;text-decoration:none;text-align:center;cursor:pointer;
+  transition:transform var(--d-1) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--c-accent);color:var(--c-on-accent)}
+.btn--primary:hover{background:var(--c-accent-hover)}
+.btn--secondary{background:transparent;color:var(--c-text);border-color:var(--c-gold)}
+.btn--secondary:hover{background:var(--c-gold);color:var(--c-on-gold)}
+.btn--block{width:100%}
+@media(min-width:600px){.btn--block{width:auto}}

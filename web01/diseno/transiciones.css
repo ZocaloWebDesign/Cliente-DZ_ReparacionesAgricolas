@@ -1,0 +1,15 @@
+/* TRANSICIONES entre secciones — dos técnicas:
+   1) borde en ángulo (~4°)  2) superposición / intersección.
+   El fondo nunca cambia: el corte se ve en fotos y en el panel de cierre. */
+
+/* Foto con borde inferior en ángulo (el contenedor define el ancho) */
+.corte{container-type:inline-size}
+.corte > .foto{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 7cqw))}
+
+/* Panel de cierre + pie: color tinta, borde superior en ángulo */
+.panel{background:var(--c-ink);position:relative;margin-top:calc(var(--cut) * -1);padding-top:calc(var(--s-6) + var(--cut));
+  clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+
+/* Superposiciones: elementos que cruzan el límite entre secciones */
+.sube{margin-top:calc(var(--s-5) * -1);position:relative;z-index:2}      /* sube sobre la sección anterior */
+.baja{margin-bottom:calc(var(--s-5) * -1);position:relative;z-index:2}   /* baja sobre la siguiente */

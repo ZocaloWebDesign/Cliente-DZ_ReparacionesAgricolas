@@ -1,0 +1,10 @@
+FOTOS DE REFERENCIA PROVISORIAS - NO SON DEL CLIENTE
+Fuente: Unsplash (https://unsplash.com, licencia Unsplash: uso libre, sin atribucion obligatoria).
+Reemplazar por fotos reales de DZ Implementos Agricolas con el MISMO nombre de archivo.
+
+hero, campo, cementado, pala-plano, prueba-1, trabajo-1/2/3 .. soldadura (ids unsplash: 1698664683348-f9f35b809821, 1668140736531-d23950307b3c, 1504328345606-18bbc8c9d7d1, 1558611997-dd5b20e08c71, 1564182998523-6923112e7d6b, 1526634140919-468dc3ae3870, 1508465818649-14a170138405, 1609348632802-b952f368fc3a)
+sembradoras 1761146032938-edc3670a9869 | prueba-2 1787048607799-a205a6749a50 | prueba-3 1606739211185-2c846d734a6d
+palas 1570410147780-c3c9789ed623 | pala-fabricacion 1626029322247-bfeff961e73b
+taller 1676018366904-c083ed678e60 | diego 1670927519969-dc5065aa5641 (persona generica, NO es Diego)
+trabajo-4 1675640433299-ea7c9d56723c | trabajo-5 1571509107684-7e3034a90012 | trabajo-6 1718470684824-3c53a74523bc
+antes 1685474442734-bb453f03060d | despues 1599256871489-f65ec878ac36 (no son la misma pieza)

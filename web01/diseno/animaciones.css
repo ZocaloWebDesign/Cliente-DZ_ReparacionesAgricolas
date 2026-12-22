@@ -1,0 +1,19 @@
+/* ANIMACIONES — solo opacity y transform, 400–700 ms, respetan reduced-motion.
+   Sin JS el contenido queda visible. */
+.js .rev{opacity:0;transform:translateY(24px);transition:opacity var(--d-3) var(--ease),transform var(--d-3) var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js .rev.in{opacity:1;transform:none}
+
+@keyframes entra{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.entra{animation:entra var(--d-3) var(--ease) both;animation-delay:calc(var(--i,0) * 100ms)}
+
+/* Botón flotante de WhatsApp: anillo que late (opacity + transform) */
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:var(--bw) solid var(--c-gold);animation:late 2.4s var(--ease) infinite}
+@keyframes late{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rev{opacity:1;transform:none;transition:none}
+  .entra{animation:none}
+  .wa::before{animation:none;opacity:0}
+  .btn{transition:none}.btn:hover{transform:none}
+}
