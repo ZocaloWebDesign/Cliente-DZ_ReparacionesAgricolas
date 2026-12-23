@@ -48,5 +48,5 @@
   .v3 .hero-media{background:var(--c-shade)}
 }
 @media (min-width:60rem) and (max-height:45rem){
-  .v3 .hero.hero--full{padding-bottom:var(--s-3)}
+  .v3 .hero.hero--full{min-height:100svh;padding-bottom:var(--s-3)}
 }
