@@ -142,6 +142,20 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero-media img{object-position:60% 0}
   .hero-media::after{background:linear-gradient(to bottom,rgb(18 16 12 / .65),transparent 18%,transparent 28%,rgb(18 16 12 / .7) 40%,var(--c-ink) 62%)}
 }
+/* Escritorio: el texto va arriba a la izquierda, sobre el cielo, para no tapar al mecánico ni la máquina */
+@media (min-width:60rem){
+  .hero.hero--full{justify-content:flex-start;padding-top:calc(var(--header-h) + var(--s-4))}
+  .hero-media img{object-position:50% 45%;filter:saturate(1.05)}
+  .hero-media::after{background:
+    linear-gradient(to bottom,rgb(18 16 12 / .45),transparent 18%),
+    radial-gradient(75% 85% at 0% 25%,rgb(18 16 12 / .86),rgb(18 16 12 / .66) 45%,transparent 72%)}
+  .hero--full h1{font-size:clamp(2.75rem,min(4.7vw,8.5svh),4.75rem)}
+  .hero--full .lead{max-width:30rem}
+}
+/* Pantallas anchas y bajas: bajar el encuadre para que el mecánico se vea entero */
+@media (min-width:60rem) and (max-height:45rem){
+  .hero-media img{object-position:50% 65%}
+}
 /* Header transparente sobre la portada; se vuelve sólido al bajar */
 .home .top .btn--secondary{background:var(--c-surface);border-color:var(--c-surface);color:var(--c-ink)}
 .js .home .top:not(.solid),html.js body.home .top:not(.solid){background:transparent;border-color:transparent;backdrop-filter:none;color:var(--c-bg)}
