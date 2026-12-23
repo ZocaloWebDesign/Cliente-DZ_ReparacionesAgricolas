@@ -356,3 +356,23 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 #trabajos .caso{color:var(--c-ink);border:0;box-shadow:var(--shadow-lg)}
 #trabajos .caso .eyebrow,#trabajos .caso dt{color:var(--c-gold-ink)}
 .sec.band#trabajos :focus-visible{outline-color:var(--c-gold)}
+
+/* Servicios: foto de cada máquina de fondo, texto abajo sobre un degradado */
+#servicios .serv{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:18rem;border:0;background:linear-gradient(150deg,#3a2224,var(--c-ink) 70%);color:#fff}
+#servicios .serv--top{min-height:24rem;box-shadow:var(--shadow-md)}
+#servicios .serv h3{margin-bottom:var(--s-1)}
+#servicios .serv p{color:#fff}
+#servicios .serv p:not(:last-child){margin-bottom:var(--s-1)}
+#servicios .serv .eyebrow{color:var(--c-gold);margin-bottom:var(--s-1)}
+#servicios .serv .link{color:#fff;text-decoration-color:var(--c-gold)}
+#servicios .serv :focus-visible{outline-color:var(--c-gold)}
+.serv-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .6s var(--ease)}
+#servicios .serv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(18 16 12 / .92),rgb(18 16 12 / .74) 36%,rgb(18 16 12 / .2) 62%,transparent 80%)}
+@media (hover:hover){#servicios .serv:hover .serv-foto{transform:scale(1.05)}}
+@media (min-width:64rem){#servicios .serv{min-height:19rem}#servicios .serv--wide{min-height:20rem}}
+@media (prefers-reduced-motion:reduce){#servicios .serv:hover .serv-foto{transform:none}}
+#servicios .serv--wide .serv-foto{object-position:50% 35%}
+@media (max-width:39.99rem){
+  #servicios .serv--top{min-height:29rem}
+  #servicios .serv--top::after{background:linear-gradient(to top,rgb(18 16 12 / .92),rgb(18 16 12 / .8) 46%,rgb(18 16 12 / .2) 70%,transparent 86%)}
+}
