@@ -327,3 +327,15 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 .maquina--tractor{max-width:30rem}
 @media (min-width:60rem){.entrada{grid-template-columns:1fr 1fr;align-items:center;gap:var(--s-8)}}
 @media (prefers-reduced-motion:reduce){.maquina{--p:1!important}.carro{transform:none;opacity:1}.carro .rueda{transform:none}}
+
+/* Lo que está en juego: fondo rojo, piso blanco para el tractor y cifras en tarjetas */
+.sec#datos{background:var(--c-accent);color:var(--c-on-accent)}
+#datos .sec-head .eyebrow,#datos .lead{color:var(--c-on-accent)}
+#datos .entrada{margin-bottom:var(--s-12)}
+#datos .maquina--tractor::after{left:-100vw;right:-1.5rem;top:calc(100% - 4px);bottom:auto;height:1.25rem;border-radius:0 var(--radius-pill) var(--radius-pill) 0;background:var(--c-surface);transform:none}
+#datos .maquina--tractor::before{content:"";position:absolute;z-index:1;left:6%;right:4%;top:calc(100% - 8px);bottom:auto;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgb(27 27 27 / .35),transparent);opacity:var(--p,1)}
+#datos .maquina--tractor .carro{filter:drop-shadow(0 0 2px rgb(255 255 255 / .9)) drop-shadow(0 0 18px rgb(255 255 255 / .35))}
+#datos .dato{background:var(--c-surface);color:var(--c-ink);border-top:6px solid var(--c-gold);border-radius:var(--radius-lg);padding:var(--s-4) var(--s-3);box-shadow:var(--shadow-lg)}
+#datos .dato strong{color:var(--c-accent)}
+#datos :focus-visible{outline-color:var(--c-accent)}
+.wa-float{box-shadow:0 0 0 2px var(--c-surface),var(--shadow-md)}
