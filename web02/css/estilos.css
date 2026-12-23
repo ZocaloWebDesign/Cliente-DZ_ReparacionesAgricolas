@@ -316,8 +316,7 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 .maquina{position:relative;margin-inline:auto;width:100%;max-width:34rem;--dir:1}
 .maquina[data-entra="izq"]{--dir:-1}
 .maquina img{position:relative;z-index:1;width:100%;height:auto;transform:translate3d(calc((1 - var(--p,1)) * var(--dir) * 60vw),0,0);opacity:calc(var(--p,1) * 1.6);will-change:transform}
-/* piso: sombra y línea dorada */
-.maquina::before{content:"";position:absolute;left:4%;right:4%;bottom:-.5rem;height:1.5rem;border-radius:50%;background:radial-gradient(closest-side,rgb(27 27 27 / .28),transparent);opacity:var(--p,1)}
+/* piso: línea dorada (la sombra ya viene en la foto) */
 .maquina::after{content:"";position:absolute;left:0;right:0;bottom:-.75rem;height:3px;background:var(--c-gold);transform:scaleX(var(--p,1));transform-origin:right}
 .maquina[data-entra="izq"]::after{transform-origin:left}
 .entrada{display:grid;gap:var(--s-4);margin-bottom:var(--s-8)}
