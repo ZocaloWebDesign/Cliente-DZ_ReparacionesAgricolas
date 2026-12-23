@@ -6,7 +6,6 @@
 .v3 .hero-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(to bottom,var(--c-sky),color-mix(in srgb,var(--c-sky) 75%,#fff) 30%,#fff 55%)}
 .v3 .hero-media::after{z-index:2;background:linear-gradient(to bottom,transparent 34%,color-mix(in srgb,var(--c-shade) 58%,transparent) 55%,color-mix(in srgb,var(--c-shade) 90%,transparent))}
 
-.v3 .chip{background:none;border:0;padding:0;border-radius:0}
 .v3 .hero--full h1{font:400 clamp(2.5rem,1.4rem + 4.4vw,5rem)/1.02 var(--f-body);font-style:normal;letter-spacing:-.045em}
 .v3 .hero--full h1 em{font-family:var(--f-display);font-style:italic;font-weight:400;color:inherit;letter-spacing:-.05em}
 .v3 .hero .btn--secondary{border:1px solid rgb(255 255 255 / .55);background:rgb(255 255 255 / .1)}
