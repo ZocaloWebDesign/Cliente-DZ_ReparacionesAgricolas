@@ -334,8 +334,10 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 #datos .entrada{margin-bottom:var(--s-12)}
 #datos .maquina--tractor::after{left:-100vw;right:-1.5rem;top:calc(100% - 4px);bottom:auto;height:1.25rem;border-radius:0 var(--radius-pill) var(--radius-pill) 0;background:var(--c-surface);transform:none}
 #datos .maquina--tractor::before{content:"";position:absolute;z-index:1;left:6%;right:4%;top:calc(100% - 8px);bottom:auto;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgb(27 27 27 / .35),transparent);opacity:var(--p,1)}
-#datos .maquina--tractor .carro{filter:drop-shadow(0 0 2px rgb(255 255 255 / .9)) drop-shadow(0 0 18px rgb(255 255 255 / .35))}
-#datos .dato{background:var(--c-surface);color:var(--c-ink);border-top:6px solid var(--c-gold);border-radius:var(--radius-lg);padding:var(--s-4) var(--s-3);box-shadow:var(--shadow-lg)}
+#datos .maquina--tractor .carro{filter:drop-shadow(0 12px 14px rgb(27 27 27 / .45))}
+#datos .dato{background:var(--c-surface);color:var(--c-ink);border:0;border-radius:var(--radius-lg);padding:var(--s-4) var(--s-3);box-shadow:var(--shadow-lg)}
 #datos .dato strong{color:var(--c-accent)}
 #datos :focus-visible{outline-color:var(--c-accent)}
 .wa-float{box-shadow:0 0 0 2px var(--c-surface),var(--shadow-md)}
+#datos .dato.in{transition:opacity .6s var(--ease) calc(var(--i,0) * 70ms),transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover){#datos .dato:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 32px 60px -18px rgb(27 27 27 / .55)}}
