@@ -10,3 +10,9 @@ trabajo-4 1675640433299-ea7c9d56723c | trabajo-5 1571509107684-7e3034a90012 | tr
 antes 1685474442734-bb453f03060d | despues 1599256871489-f65ec878ac36 (no son la misma pieza)
 
 hero-campo (fondo del hero) | Unsplash 1655817683086-c052b65f781f
+
+Fotos de "Lo que hacemos" (dominio publico CC0, sin atribucion obligatoria; provisorias, no son del cliente):
+serv-sembradoras.jpg  https://www.rawpixel.com/image/6017294
+serv-cementado.jpg    https://www.rawpixel.com/image/5970254 (es soldadura, no cementado)
+serv-palas-llanura.jpg https://pd.w.org/2025/05/658683a0d0316b1d1.12445503-2048x1152.jpeg (WordPress Photo Directory, via Openverse)
+serv-palas.jpg (ya no se usa) https://live.staticflickr.com/65535/51816462942_65b915d7c7_b.jpg

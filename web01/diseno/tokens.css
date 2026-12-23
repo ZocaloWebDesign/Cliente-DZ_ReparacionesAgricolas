@@ -12,14 +12,14 @@
   --c-accent:#E41C1C;      /* rojo del logo: botones y palabra destacada en fondo claro */
   --c-accent-hover:#F23B3B;
   --c-on-accent:#FFFFFF;
-  --c-gold:#FCE000;        /* amarillo del logo: palabra destacada y detalles en fondo oscuro */
+  --c-gold:#E5C16C;        /* color trigo: palabra destacada y detalles en fondo oscuro */
   --c-on-gold:#101010;
   --c-white:#FFFFFF;
 
   /* Fuentes */
-  /* Owners (fuente paga) → alternativa gratuita muy parecida: Inter Tight. Si más adelante hay licencia de Owners, va primero en la lista. */
-  --f-display:"Inter Tight","Arial Narrow",Arial,sans-serif;
-  --f-body:"Inter Tight",system-ui,sans-serif;
+  /* Montserrat (Google Fonts) para títulos y textos */
+  --f-display:"Montserrat",Arial,sans-serif;
+  --f-body:"Montserrat",system-ui,sans-serif;
 
   /* 5 tamaños */
   --fs-1:clamp(.875rem,.84rem + .15vw,.95rem);

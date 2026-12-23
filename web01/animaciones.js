@@ -127,29 +127,8 @@
     trPista.addEventListener("click", e => { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
   }
 
-  /* ---------- Equipos: flechas del carrusel (funciona también sin movimiento) ---------- */
-  const eqPista = $("#eqPista");
-  if (eqPista) {
-    const paso = () => (eqPista.querySelector(".eq-card").offsetWidth + 24) * (innerWidth > 900 ? 1 : 1);
-    $("[data-eq-next]").addEventListener("click", () => eqPista.scrollBy({ left: paso(), behavior: reduce ? "auto" : "smooth" }));
-    $("[data-eq-prev]").addEventListener("click", () => eqPista.scrollBy({ left: -paso(), behavior: reduce ? "auto" : "smooth" }));
-  }
-
   if (reduce || !window.ScrollTrigger) return;
   G.registerPlugin(ScrollTrigger);
-
-  /* ---------- Equipos: los planos se dibujan solos, se sostienen y se borran (bucle, solo mientras se ven) ---------- */
-  $$(".eq-card .plano").forEach((pl, i) => {
-    const trazos = pl.querySelectorAll(".t"), notas = pl.querySelectorAll(".f");
-    G.set(trazos, { strokeDashoffset: 1 }); G.set(notas, { opacity: 0 });
-    const tl = G.timeline({ repeat: -1, repeatDelay: .4, paused: true, delay: i * .25 })
-      .to(trazos, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut", stagger: { amount: 1.8, from: "start" } })
-      .to(notas, { opacity: 1, duration: .6 }, "-=.4")
-      .to({}, { duration: 2.2 })
-      .to([...trazos, ...notas], { opacity: 0, duration: .7, ease: "power1.in" })
-      .set(trazos, { strokeDashoffset: 1, opacity: 1 });
-    ScrollTrigger.create({ trigger: pl, start: "top 95%", end: "bottom 5%", onToggle: s => s.isActive ? tl.play() : tl.pause() });
-  });
 
   /* ---------- 6. Hero: sin animación de entrada. Queda fijo detrás y la sección de abajo sube y lo tapa;
      mientras tanto se oscurece y la foto se agranda un poco (atado al scroll, sin pin: el scroll queda libre) ---------- */
@@ -163,13 +142,15 @@
 
   /* ---------- 7. Scroll: textos que entran desde el desenfoque ---------- */
   const mm = ScrollTrigger.matchMedia;
-  const blurT = $$(".sec:not(.hero) h2, .sec:not(.hero) .lead");
+  const blurT = $$(".sec:not(.hero) h2, .sec:not(.hero) .lead, .mis-tag");
+  // la etiqueta usa el título como disparador, así los dos aparecen a la vez
+  const disparo = el => el.matches(".mis-tag") ? el.nextElementSibling : el;
   mm({
     "(min-width: 992px)": () => blurT.forEach(el => G.fromTo(el,
       { opacity: 0, y: 80, filter: "blur(20px)" },
-      { opacity: 1, y: 0, filter: "blur(0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 60%", scrub: 1, invalidateOnRefresh: true } })),
+      { opacity: 1, y: 0, filter: "blur(0px)", ease: "none", scrollTrigger: { trigger: disparo(el), start: "top 90%", end: "top 60%", scrub: 1, invalidateOnRefresh: true } })),
     "(max-width: 991px)": () => blurT.forEach(el => G.from(el,
-      { opacity: 0, y: 80, filter: "blur(20px)", duration: .8, ease: "power3.out", clearProps: "filter", scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" } }))
+      { opacity: 0, y: 80, filter: "blur(20px)", duration: .8, ease: "power3.out", clearProps: "filter", scrollTrigger: { trigger: disparo(el), start: "top 88%", toggleActions: "play none none none" } }))
   });
 
   /* ---------- 8. Tarjetas del proceso: baraja que se abre al llegar y se junta al irte (sin trabar el scroll) ---------- */
@@ -203,38 +184,6 @@
     }
   });
 
-  /* ---------- 8a. Tarjetas de cifras: entran con el scroll, igual que los títulos (desenfoque → nítido),
-     una tras otra de izquierda a derecha ---------- */
-  [[".cifras-lista li", ".cifras-lista"], [".eq-card", ".eq-pista"]].forEach(([items, fila]) => {
-    const tarjetas = $$(items);
-    if (!tarjetas.length) return;
-    ScrollTrigger.matchMedia({
-      "(min-width: 992px)": () => {
-        G.fromTo(tarjetas, { opacity: 0, y: 80, filter: "blur(20px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", ease: "none", stagger: .25,
-            scrollTrigger: { trigger: fila, start: "top 92%", end: "top 45%", scrub: 1, invalidateOnRefresh: true } });
-      },
-      "(max-width: 991px)": () => {
-        G.from(tarjetas, { opacity: 0, y: 80, filter: "blur(20px)", duration: .8, ease: "power3.out", stagger: .15, clearProps: "filter",
-          scrollTrigger: { trigger: fila, start: "top 88%", toggleActions: "play none none none" } });
-      }
-    });
-  });
-
-  /* ---------- 8b. Cifras: contador (mismo método que CountingNumber: motion animate, 3 s, easeInOut) ---------- */
-  $$(".cifras [data-cuenta]").forEach(el => {
-    const fin = +el.dataset.cuenta;
-    // arranca al 60 % del objetivo; la duración baja en la misma proporción, así la velocidad es la de antes (3 s desde 0)
-    const ini = Math.round(fin * .6), dur = 4 * (1 - ini / fin), o = { v: ini };
-    const pinta = v => { el.textContent = Math.round(v).toLocaleString(); };
-    pinta(ini);
-    ScrollTrigger.create({ trigger: el, start: "top 90%", once: true,
-      onEnter: () => {
-        if (window.Motion && Motion.animate) Motion.animate(ini, fin, { duration: dur, ease: [.3, 0, .05, 1], type: "tween", onUpdate: pinta });   // frena más al final
-        else G.to(o, { v: fin, duration: dur, ease: "power3.out", onUpdate: () => pinta(o.v) });   // respaldo si motion no carga
-      } });
-  });
-
   /* ---------- 9. Imágenes: aparecen subiendo ---------- */
   $$(".sec:not(.hero) > .wrap .foto, .visor, .mapa, .cmp").forEach(el => {
     if (el.closest(".tr-pista")) return;
@@ -247,16 +196,31 @@
     const llegada = G.fromTo($(".mis-img", fila), { opacity: 0, x: () => desde * innerWidth * .35 },
       { opacity: 1, x: 0, duration: 1.1, ease: "power3.out", paused: true });
     // se repite cada vez que se llega bajando; subiendo la foto queda quieta
-    // arranca cuando la foto ya está a la vista, un poco antes del centro de la pantalla
-    ScrollTrigger.create({ trigger: $(".mis-img", fila), start: "center 75%", onEnter: () => llegada.restart() });
+    // arranca apenas la foto asoma por abajo de la pantalla
+    ScrollTrigger.create({ trigger: $(".mis-img", fila), start: "top 92%", onEnter: () => llegada.restart() });
     // vuelve al punto de partida recién cuando la fila ya salió por abajo de la pantalla
     ScrollTrigger.create({ trigger: fila, start: "top bottom", onLeaveBack: () => llegada.pause(0) });
   });
 
+  /* Diego: cada tarjeta recorre un arco (gira sobre un eje muy por debajo de ella), así sube desde
+     el costado, torcida, y termina derecha en su lugar. Va atada al scroll */
+  const duo = $(".duo");
+  if (duo) {
+    const arco = (card, lado, disparador, angulo) => G.fromTo(card,
+      { rotation: lado * angulo, y: 120, transformOrigin: "50% 220%" },
+      { rotation: 0, y: 0, ease: "power1.out", scrollTrigger: { trigger: disparador, start: "top bottom", end: "top 20%", scrub: 1, invalidateOnRefresh: true } });
+    const [izq, der] = $$(".duo-card", duo);
+    ScrollTrigger.matchMedia({
+      "(min-width: 900px)": () => { arco(izq, -1, duo, 32); arco(der, 1, duo, 32); },
+      // en celular van una debajo de la otra: cada una se acomoda al llegar
+      "(max-width: 899px)": () => { arco(izq, -1, izq.parentElement, 14); arco(der, 1, izq, 14); }
+    });
+  }
+
   /* ---------- 10. Bloques: aparecen de a poco y desde el desenfoque, como los títulos ----------
      Listas (acordeones, checks, preguntas, formulario): de arriba hacia abajo.
-     Tarjetas en fila (cifras, equipos, fotos de trabajos): de izquierda a derecha. */
-  const vertical = $$(".checks li, .nota, .feat, .qa-item, dl dt, dl dd, form > *, .pie .wrap > div, .zona .btn, .emb-foto img, .palas .btn, .about .link");
+     Tarjetas en fila (fotos de trabajos): de izquierda a derecha. */
+  const vertical = $$(".sec:not(.about) .checks li, .nota, .feat, .qa-item, dl dt, dl dd, form > *, .zona .btn, .emb-foto img, .palas .btn");
   const horizontal = $$(".tr-card");
   G.set(vertical, { opacity: 0, y: 40, filter: "blur(12px)" });
   G.set(horizontal, { opacity: 0, x: -70, filter: "blur(12px)" });

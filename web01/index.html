@@ -15,12 +15,14 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="diseno/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="diseno/tokens.css?v=2">
 <link rel="stylesheet" href="diseno/base.css">
 <link rel="stylesheet" href="diseno/botones.css">
 <link rel="stylesheet" href="diseno/animaciones.css">
-<link rel="stylesheet" href="sitio.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Montserrat:ital,wght@1,800&display=swap">
+<link rel="stylesheet" href="sitio.css?v=20">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"DZ Implementos Agrícolas","description":"Taller de reparación de maquinaria agrícola, cementado, trabajos a campo y fabricación de palas frontales a medida.","areaServed":"San Francisco, Córdoba","telephone":"+5493564576893","email":"diegozulberti@hotmail.com","address":{"@type":"PostalAddress","streetAddress":"Bofelli esq. González, Parque Industrial","addressLocality":"San Francisco","addressRegion":"Córdoba","addressCountry":"AR"},"founder":{"@type":"Person","name":"Diego Zulberti"}}
 </script>
@@ -28,18 +30,14 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="DZ Implementos Agrícolas, inicio">
-      <!-- IMAGEN: img/logo.png (fondo transparente). Si no existe se muestra el logo en texto -->
-      <img src="img/logo.png" alt="DZ Reparaciones Agrícolas" onerror="this.remove();document.getElementById('logotxt').style.display='flex'">
-      <span class="txt" id="logotxt"><span class="mark">DZ</span><small>IMPLEMENTOS <span>AGRÍCOLAS</span></small></span>
+    <a class="logo" href="#inicio" aria-label="DZ Reparaciones Agrícolas, inicio">
+      <!-- LOGO de la web02: tipográfico, no es una imagen -->
+      <b>DZ</b><small>Reparaciones<br>agrícolas</small>
     </a>
     <nav aria-label="Principal"><ul class="menu" id="menu">
       <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#palas">Embolsadoras</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#zona">Dónde estamos</a></li>
-      <li><a href="#preguntas">Preguntas</a></li>
     </ul></nav>
     <a class="cotizar wa-link" href="#" data-section="header">Cotizar</a>
     <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -54,14 +52,14 @@
   <div class="hero-bg"><img src="img/hero-campo.jpg" alt="" fetchpriority="high" onerror="this.remove()"></div>
   <div class="hero-cover"></div>
   <div class="wrap">
-    <p class="hero-lugar">San Francisco, Córdoba</p>
-    <h1>Reparación de maquinaria <span class="corte">agrícola</span></h1>
+    <h1>Si es del campo, <span class="corte">lo arreglamos.</span></h1>
     <p class="hero-bajada">Reparamos y fabricamos implementos. <span class="corte">En el taller o directamente en tu campo.</span></p>
     <div class="hero-acciones">
       <a class="btn btn--primary wa-link" href="#" data-section="hero">Quiero mi presupuesto</a>
       <a class="btn btn--secondary" data-ev="click_mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bofelli+y+Gonz%C3%A1lez,+San+Francisco,+C%C3%B3rdoba">Cómo llegar</a>
     </div>
   </div>
+  <p class="hero-lugar">San Francisco, Córdoba</p>
 </section>
 
 <!-- 2. CÓMO TRABAJAMOS -->
@@ -92,19 +90,9 @@
   </div>
 </section>
 
-<!-- MARQUESINA DE MARCAS: la segunda lista es la copia que permite el bucle -->
-<div class="marcas">
-  <div class="marquesina">
-    <div class="marq-pista">
-      <ul aria-label="Marcas de maquinaria agrícola"><li><img class="m-johndeere" src="img/marcas/johndeere-bn.svg" alt="John Deere"></li><li><img class="m-caseih" src="img/marcas/caseih-bn.png" alt="Case IH"></li><li><img class="m-newholland" src="img/marcas/newholland-bn.png" alt="New Holland"></li><li><img class="m-massey" src="img/marcas/massey-bn.png" alt="Massey Ferguson"></li><li><img class="m-pauny" src="img/marcas/pauny-bn.png" alt="Pauny"></li><li><img class="m-deutz" src="img/marcas/deutz.svg" alt="Deutz-Fahr"></li><li><img class="m-agrometal" src="img/marcas/agrometal-bn.png" alt="Agrometal"></li><li><img class="m-crucianelli" src="img/marcas/crucianelli-bn.png" alt="Crucianelli"></li><li><img class="m-mainero" src="img/marcas/mainero-bn.png" alt="Mainero"></li><li><img class="m-akron" src="img/marcas/akron-bn.png" alt="Akron"></li></ul>
-      <ul aria-hidden="true"><li><img class="m-johndeere" src="img/marcas/johndeere-bn.svg" alt=""></li><li><img class="m-caseih" src="img/marcas/caseih-bn.png" alt=""></li><li><img class="m-newholland" src="img/marcas/newholland-bn.png" alt=""></li><li><img class="m-massey" src="img/marcas/massey-bn.png" alt=""></li><li><img class="m-pauny" src="img/marcas/pauny-bn.png" alt=""></li><li><img class="m-deutz" src="img/marcas/deutz.svg" alt=""></li><li><img class="m-agrometal" src="img/marcas/agrometal-bn.png" alt=""></li><li><img class="m-crucianelli" src="img/marcas/crucianelli-bn.png" alt=""></li><li><img class="m-mainero" src="img/marcas/mainero-bn.png" alt=""></li><li><img class="m-akron" src="img/marcas/akron-bn.png" alt=""></li></ul>
-    </div>
-  </div>
-</div>
-
 <!-- 4. SERVICIOS -->
 <!-- FOTOS: img/serv-sembradoras.jpg · img/serv-cementado.jpg · img/serv-palas.jpg · 1500x1000, fondo negro -->
-<section class="sec mision tema-oscuro" id="servicios" data-wa="Hola, quiero consultar por una reparación.">
+<section class="sec mision tema-oscuro tema-gris" id="servicios" data-wa="Hola, quiero consultar por una reparación.">
   <div class="wrap">
     <div class="mis-fila">
       <div class="mis-txt">
@@ -157,7 +145,7 @@
           <a class="mis-btn wa-link" href="#" data-section="servicios" data-msg="Hola, quiero consultar por una pala frontal.">Consultar por pala frontal</a>
         </div>
       </div>
-      <div class="mis-img"><span>Foto 3 · Palas frontales<br>1500 × 1000</span><img class="recorte" src="img/serv-palas.png" alt="Pala frontal montada en su cargador" loading="lazy" onerror="this.remove()"></div>
+      <div class="mis-img"><span>Foto 3 · Palas frontales<br>1500 × 1000</span><img src="img/serv-palas-llanura.jpg" alt="Pala frontal montada en su cargador" loading="lazy" onerror="this.remove()"></div>
     </div>
 
   </div>
@@ -188,72 +176,8 @@
   </div>
 </section>
 
-<!-- 3. DIEGO / POR QUÉ DZ -->
-<section class="sec about tema-oscuro" id="nosotros">
-  <div class="wrap split">
-    <!-- FOTO: img/taller.jpg · 1600x900 -->
-    <div class="foto foto--43"><img src="img/taller.jpg" alt="Taller DZ Implementos Agrícolas" loading="lazy" onerror="this.remove()"></div>
-    <div>
-      <h2>Hablás directo con <span class="hl">Diego Zulberti</span></h2>
-      <p class="lead">Quien te atiende es quien conoce tu máquina y hace el trabajo. <span class="pend">(Diego: completar con tu trayectoria y años de oficio.)</span></p>
-      <ul class="checks">
-        <li>Taller y trabajos a campo</li>
-        <li>Especialistas en maquinaria e implementos agrícolas</li>
-        <li>Palas frontales con planos de ingeniería</li>
-        <li>Atención directa, sin intermediarios</li>
-      </ul>
-      <a class="link wa-link" href="#" data-section="nosotros" data-msg="Hola Diego, quiero consultarte por una reparación.">Escribile a Diego →</a>
-    </div>
-  </div>
-</section>
-
-<!-- CIFRAS (los marcados COMPLETAR son números de ejemplo: confirmar con el cliente) -->
-<section class="sec cifras tema-oscuro" aria-label="DZ en números">
-  <div class="wrap">
-    <ul class="cifras-lista">
-      <li><span class="num"><b data-cuenta="100">100</b><i>%</i></span><span class="rot">Palas fabricadas a medida</span></li>
-      <!-- COMPLETAR: porcentaje real de clientes satisfechos -->
-      <li><span class="num"><b data-cuenta="99">99</b><i>%</i></span><span class="rot">Clientes satisfechos</span></li>
-      <!-- COMPLETAR: cantidad real de trabajos -->
-      <li><span class="num"><b data-cuenta="500">500</b><i>+</i></span><span class="rot">Trabajos realizados</span></li>
-      <!-- COMPLETAR: años reales de oficio -->
-      <li><span class="num"><b data-cuenta="20">20</b><i>+</i></span><span class="rot">Años de oficio</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- EQUIPOS: planos que se dibujan solos (dibujos propios; cada trazo lleva pathLength="1" para animarlo) -->
-<section class="sec equipos tema-oscuro" id="equipos" aria-label="Máquinas que atendemos">
-  <div class="wrap">
-    <div class="cab">
-      <div>
-        <h2><span class="renglon">La máquina justa</span> <span class="hl renglon">para cada trabajo</span></h2>
-      </div>
-      <div class="car-ctrl"><button class="car-btn" type="button" data-eq-prev aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><button class="car-btn" type="button" data-eq-next aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
-    </div>
-  </div>
-  <div class="eq-pista" id="eqPista">
-    <article class="eq-card">
-      <div class="plano" data-modelo="tractor"></div>
-      <h3>Tractores</h3><p>Reparación en el taller o directamente a campo.</p>
-    </article>
-    <article class="eq-card">
-      <div class="plano" data-modelo="sembradora"></div>
-      <h3>Sembradoras</h3><p>Lista en el taller para la próxima campaña.</p>
-    </article>
-    <article class="eq-card">
-      <div class="plano" data-modelo="pala"></div>
-      <h3>Palas frontales</h3><p>Fabricadas a pedido, con planos de ingeniería.</p>
-    </article>
-    <article class="eq-card">
-      <div class="plano" data-modelo="sinfin"></div>
-      <h3>Cuchillas y sinfines</h3><p>Cementado para que duren más y paren menos.</p>
-    </article>
-  </div>
-</section>
-
 <!-- 5. TRABAJOS -->
-<section class="sec trabajos tema-oscuro" id="trabajos" data-wa="Hola, vi sus trabajos y quiero mi presupuesto." style="padding-inline:0">
+<section class="sec trabajos tema-oscuro tema-gris" id="trabajos" data-wa="Hola, vi sus trabajos y quiero mi presupuesto." style="padding-inline:0">
   <div class="wrap">
     <div class="cab">
       <div>
@@ -309,6 +233,28 @@
   </div>
 </section>
 
+<!-- 3. DIEGO / POR QUÉ DZ -->
+<section class="sec about tema-oscuro" id="nosotros">
+  <div class="wrap">
+    <h2><span class="renglon">Hablás directo con</span> <span class="hl renglon">Diego Zulberti</span></h2>
+    <!-- dos tarjetas que entran girando desde los costados y quedan lado a lado -->
+    <div class="duo">
+      <div class="duo-card duo-info">
+        <p class="duo-texto">Quien te atiende es quien conoce tu máquina y hace el trabajo. <span class="pend">(Diego: completar con tu trayectoria y años de oficio.)</span></p>
+        <ul class="checks">
+          <li>Taller y trabajos a campo</li>
+          <li>Especialistas en maquinaria e implementos agrícolas</li>
+          <li>Palas frontales con planos de ingeniería</li>
+          <li>Atención directa, sin intermediarios</li>
+        </ul>
+        <a class="btn btn--primary wa-link" href="#" data-section="nosotros" data-msg="Hola Diego, quiero consultarte por una reparación.">Escribile a Diego</a>
+      </div>
+      <!-- FOTO DE DIEGO: img/diego.jpg (la actual es provisoria, no es él) -->
+      <div class="duo-card duo-foto"><img src="img/diego.jpg" alt="Diego Zulberti en el taller" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
 <!-- 7. ZONA -->
 <section class="sec zona tema-oscuro" id="zona" data-wa="Hola, quiero saber si llegan hasta mi campo.">
   <div class="wrap">
@@ -324,13 +270,13 @@
           <a class="btn btn--secondary" data-ev="click_mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bofelli+y+Gonz%C3%A1lez,+San+Francisco,+C%C3%B3rdoba">Cómo llegar</a>
         </div>
       </div>
-      <div class="mapa"><iframe title="Mapa del Parque Industrial de San Francisco, Córdoba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bofelli+y+Gonz%C3%A1lez,+San+Francisco,+C%C3%B3rdoba&output=embed"></iframe></div>
+      <div class="mapa" id="mapa" role="region" aria-label="Mapa del Parque Industrial de San Francisco, Córdoba"></div>
     </div>
   </div>
 </section>
 
 <!-- 8. PREGUNTAS -->
-<section class="sec tema-oscuro" id="preguntas" data-wa="Hola, tengo una consulta.">
+<section class="sec tema-oscuro tema-gris" id="preguntas" data-wa="Hola, tengo una consulta.">
   <div class="wrap faq-grid">
     <h2>Preguntas <span class="hl">frecuentes</span></h2>
     <div>
@@ -368,21 +314,33 @@
 </main>
 
 <footer class="sec pie tema-oscuro">
+  <!-- MARQUESINA DE MARCAS: la segunda lista es la copia que permite el bucle -->
+<div class="marcas">
+  <div class="marquesina">
+    <div class="marq-pista">
+      <ul aria-label="Marcas de maquinaria agrícola"><li><img class="m-johndeere" src="img/marcas/johndeere-bn.svg" alt="John Deere"></li><li><img class="m-caseih" src="img/marcas/caseih-bn.png" alt="Case IH"></li><li><img class="m-newholland" src="img/marcas/newholland-bn.png" alt="New Holland"></li><li><img class="m-massey" src="img/marcas/massey-bn.png" alt="Massey Ferguson"></li><li><img class="m-pauny" src="img/marcas/pauny-bn.png" alt="Pauny"></li><li><img class="m-deutz" src="img/marcas/deutz.svg" alt="Deutz-Fahr"></li><li><img class="m-agrometal" src="img/marcas/agrometal-bn.png" alt="Agrometal"></li><li><img class="m-crucianelli" src="img/marcas/crucianelli-bn.png" alt="Crucianelli"></li><li><img class="m-mainero" src="img/marcas/mainero-bn.png" alt="Mainero"></li><li><img class="m-akron" src="img/marcas/akron-bn.png" alt="Akron"></li></ul>
+      <ul aria-hidden="true"><li><img class="m-johndeere" src="img/marcas/johndeere-bn.svg" alt=""></li><li><img class="m-caseih" src="img/marcas/caseih-bn.png" alt=""></li><li><img class="m-newholland" src="img/marcas/newholland-bn.png" alt=""></li><li><img class="m-massey" src="img/marcas/massey-bn.png" alt=""></li><li><img class="m-pauny" src="img/marcas/pauny-bn.png" alt=""></li><li><img class="m-deutz" src="img/marcas/deutz.svg" alt=""></li><li><img class="m-agrometal" src="img/marcas/agrometal-bn.png" alt=""></li><li><img class="m-crucianelli" src="img/marcas/crucianelli-bn.png" alt=""></li><li><img class="m-mainero" src="img/marcas/mainero-bn.png" alt=""></li><li><img class="m-akron" src="img/marcas/akron-bn.png" alt=""></li></ul>
+    </div>
+  </div>
+</div>
   <div class="wrap">
     <div><h4>DZ Implementos Agrícolas</h4><p>Tu maquinaria agrícola, de nuevo trabajando.<br>Bofelli esq. González, Parque Industrial, San Francisco, Córdoba.<br><span class="pend">Razón social y CUIT: (completar)</span></p></div>
-    <div><h4>Contacto</h4><a class="wa-link wa-text" href="#" data-section="footer">WhatsApp</a><a class="tel-link" href="#">Llamar al (03564) 15576893</a><a href="mailto:diegozulberti@hotmail.com">diegozulberti@hotmail.com</a><span class="pend">Instagram: (completar)</span></div>
+    <div><h4>Contacto</h4><a class="wa-link wa-text" href="#" data-section="footer">WhatsApp</a><a href="mailto:diegozulberti@hotmail.com">diegozulberti@hotmail.com</a><span class="pend">Instagram: (completar)</span></div>
     <div><h4>Horarios</h4><span class="pend">(completar)</span></div>
     <div><h4>Legal</h4><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Aviso de cookies</a></div>
   </div>
+  <!-- nombre en grande, de fondo -->
+  <div class="pie-gigante" aria-hidden="true"><svg viewBox="0 0 150 72" preserveAspectRatio="xMidYMid meet"><text x="0" y="71" textLength="146" lengthAdjust="spacingAndGlyphs">DZ</text></svg><span>Reparaciones agrícolas</span></div>
 </footer>
 
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/split-type@0.3.4" defer></script>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js" defer></script>
+<script src="mapa.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@12/dist/motion.js" defer></script>
 <script src="main.js" defer></script>
-<script src="planos.js" defer></script>
-<script src="animaciones.js" defer></script>
+<script src="animaciones.js?v=5" defer></script>
 </body>
 </html>
