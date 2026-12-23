@@ -152,9 +152,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero--full h1{font-size:clamp(2.75rem,min(4.7vw,8.5svh),4.75rem)}
   .hero--full .lead{max-width:30rem}
 }
-/* Pantallas anchas y bajas: bajar el encuadre para que el mecánico se vea entero */
+/* Pantallas anchas y bajas: subir el encuadre para que la tolva no quede tan tapada por el menú */
 @media (min-width:60rem) and (max-height:45rem){
-  .hero-media img{object-position:50% 65%}
+  .hero-media img{object-position:50% 25%}
 }
 /* Header transparente sobre la portada; se vuelve sólido al bajar */
 .home .top .btn--secondary{background:var(--c-surface);border-color:var(--c-surface);color:var(--c-ink)}
