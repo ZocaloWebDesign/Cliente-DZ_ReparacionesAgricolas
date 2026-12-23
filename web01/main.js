@@ -1,8 +1,9 @@
-// ============ CONFIGURACIÓN (completar) ============
+// ============ CONFIGURACIÓN (datos de la tarjeta de Diego) ============
 // WhatsApp con código de país, sin + ni espacios. Ej: 5493564123456
-const WHATSAPP = "";
+const WHATSAPP = "5493564576893";
 // Teléfono fijo/celular para el botón de llamada (opcional). Ej: +543564123456
-const TELEFONO = "";
+const TELEFONO = "+5493564576893";
+const TEL_TEXTO = "(03564) 15576893";
 const MSG_DEFAULT = "Hola, quiero mi presupuesto.";
 // ===================================================
 
@@ -29,7 +30,7 @@ document.querySelectorAll(".wa-link").forEach(a => {
     track("click_whatsapp", { seccion: a.dataset.section });
   });
 });
-document.querySelectorAll(".wa-text").forEach(a => { if (WHATSAPP) a.textContent = "+" + WHATSAPP; });
+document.querySelectorAll(".wa-text").forEach(a => { if (WHATSAPP) a.textContent = "WhatsApp " + TEL_TEXTO; });
 
 // El botón flotante cambia de mensaje según la sección visible
 const secObs = new IntersectionObserver(es => es.forEach(e => {
@@ -61,9 +62,3 @@ document.querySelectorAll("[data-ev]").forEach(a => a.addEventListener("click", 
 // Antes / después
 const cmp = document.getElementById("cmp");
 if (cmp) cmp.querySelector("input").addEventListener("input", e => cmp.style.setProperty("--p", e.target.value + "%"));
-
-// Aparecer al bajar
-const io = new IntersectionObserver(es => es.forEach(x => {
-  if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); }
-}), { threshold: .1 });
-document.querySelectorAll(".rev").forEach(el => io.observe(el));

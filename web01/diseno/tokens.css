@@ -1,62 +1,55 @@
-/* ==========================================================
-   TOKENS — Sistema de diseño Zócalo · DZ Implementos Agrícolas
-   Regla 1: todo valor visual sale de acá. Para cambiar de cliente
-   se tocan solo los colores y las dos fuentes.
-   ========================================================== */
+/* TOKENS — DZ Implementos Agrícolas · solo colores y 2 fuentes cambian por cliente */
 :root{
-  /* --- Color (60 negro · 30 superficies/crema · 10 acento) --- */
-  --c-bg:#1B1B1B;          /* 60%: fondo continuo de todo el sitio */
-  --c-ink:#0E0E0E;         /* tinta: solo panel de cierre y footer */
-  --c-surface:#262626;     /* tarjetas que flotan sobre el fondo */
-  --c-line:#3B3B3B;        /* filetes y bordes */
-  --c-text:#F4EFE4;        /* crema: texto principal */
-  --c-muted:#BDB6A6;       /* texto secundario (>= 4,5:1 sobre bg y surface) */
-  --c-white:#FFFFFF;
-  --c-accent:#B5171F;      /* rojo DZ: solo botones principales, etiquetas y detalles */
-  --c-accent-hover:#CC1D26;
+  /* Color */
+  --c-dark:#101010;        /* secciones oscuras */
+  --c-dark-2:#1C1C1C;      /* tarjetas sobre oscuro */
+  --c-light:#FFFFFF;       /* secciones claras (blanco) */
+  --c-light-2:#F0F0F0;     /* tarjetas sobre claro */
+  --c-text-dark:#101010;
+  --c-text-light:#FFFFFF;
+  --c-muted-dark:#BFBFBF;  /* secundario sobre oscuro */
+  --c-muted-light:#4A4A4A; /* secundario sobre claro (>= 4,5:1) */
+  --c-accent:#E41C1C;      /* rojo del logo: botones y palabra destacada en fondo claro */
+  --c-accent-hover:#F23B3B;
   --c-on-accent:#FFFFFF;
-  --c-gold:#D1AA3C;        /* dorado: contraste y detalles de identidad agrícola */
-  --c-on-gold:#1B1B1B;
+  --c-gold:#FCE000;        /* amarillo del logo: palabra destacada y detalles en fondo oscuro */
+  --c-on-gold:#101010;
+  --c-white:#FFFFFF;
 
-  /* --- Tipografía: 2 fuentes --- */
-  --f-display:"Montserrat",system-ui,sans-serif;  /* títulos y logo (ExtraBold cursiva) */
-  --f-body:"Manrope",system-ui,sans-serif;        /* textos */
+  /* Fuentes */
+  /* Owners (fuente paga) → alternativa gratuita muy parecida: Inter Tight. Si más adelante hay licencia de Owners, va primero en la lista. */
+  --f-display:"Inter Tight","Arial Narrow",Arial,sans-serif;
+  --f-body:"Inter Tight",system-ui,sans-serif;
 
-  /* --- 5 tamaños (clamp: móvil → escritorio) --- */
-  --fs-1:clamp(.875rem,.84rem + .15vw,.95rem);    /* etiquetas, pie, notas */
-  --fs-2:clamp(1rem,.95rem + .25vw,1.125rem);     /* texto base */
-  --fs-3:clamp(1.25rem,1.1rem + .7vw,1.625rem);   /* subtítulos, bajadas */
-  --fs-4:clamp(1.875rem,1.4rem + 2.2vw,3.125rem); /* títulos de sección */
-  --fs-5:clamp(2.25rem,1.3rem + 4vw,4.25rem);    /* título del hero */
+  /* 5 tamaños */
+  --fs-1:clamp(.875rem,.84rem + .15vw,.95rem);
+  --fs-2:clamp(1rem,.95rem + .25vw,1.125rem);
+  --fs-3:clamp(1.25rem,1.1rem + .8vw,1.75rem);
+  --fs-4:clamp(2.5rem,1.2rem + 5.6vw,5.75rem);      /* títulos de sección */
+  --fs-5:clamp(3rem,min(10.2vw,17.5svh),13rem);    /* título gigante del hero: 2 renglones, entra en la pantalla */
 
-  /* --- 3 pesos --- */
+  /* 3 pesos */
   --fw-1:500;
-  --fw-2:700;
-  --fw-3:800;
+  --fw-2:600;
+  --fw-3:700;
 
-  --lh-tight:1.05;
+  --lh-tight:.95;
   --lh-body:1.65;
 
-  /* --- Espacio --- */
-  --s-1:.5rem;
-  --s-2:1rem;
-  --s-3:1.5rem;
-  --s-4:2.5rem;
+  /* Espacio */
+  --s-1:.5rem;--s-2:1rem;--s-3:1.5rem;--s-4:2.5rem;
   --s-5:clamp(3rem,2rem + 4vw,5rem);
-  --s-6:clamp(3.5rem,2.5rem + 4.5vw,6.5rem);   /* separación entre secciones */
+  --s-6:clamp(4.5rem,3rem + 6vw,8.5rem);
   --gutter:clamp(1.25rem,4vw,2.5rem);
-  --w:1180px;
+  --w:1320px;
 
-  /* --- Forma --- */
-  --r:6px;
+  /* Forma */
+  --r:14px;
+  --r-sm:6px;
   --bw:2px;
-  --shadow:0 22px 44px -22px rgba(0,0,0,.85);
-  --cut:7vw;                 /* borde en ángulo ≈ 4° (tan 4° ≈ .07) */
-  --tap:48px;                /* alto mínimo táctil (>= 44) */
+  --tap:48px;
 
-  /* --- Movimiento (solo opacity y transform) --- */
-  --d-1:400ms;
-  --d-2:600ms;
-  --d-3:700ms;
+  /* Movimiento (opacity/transform) */
+  --d-1:400ms;--d-2:600ms;--d-3:700ms;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
