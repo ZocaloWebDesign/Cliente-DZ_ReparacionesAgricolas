@@ -34,8 +34,19 @@
     radial-gradient(75% 85% at 0% 25%,color-mix(in srgb,var(--c-shade) 84%,transparent),color-mix(in srgb,var(--c-shade) 62%,transparent) 45%,transparent 72%)}
   .v3 .hero--full h1{font-size:clamp(2.75rem,min(4.9vw,9svh),5rem)}
 }
+@media (min-width:60rem){
+  /* texto abajo a la izquierda, sobre el camino */
+  .v3 .hero.hero--full{justify-content:flex-end;padding-bottom:var(--s-6)}
+  .v3 .hero-media img{object-position:50% 45%}
+  .v3 .hero-media::after{background:
+    linear-gradient(to bottom,color-mix(in srgb,var(--c-shade) 40%,transparent),transparent 18%),
+    radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--c-shade) 90%,transparent),color-mix(in srgb,var(--c-shade) 68%,transparent) 48%,transparent 76%)}
+}
 @media (max-width:39.99rem){
   .v3 .hero-media::before{height:62%}
   .v3 .hero-media::after{background:linear-gradient(to bottom,transparent 30%,color-mix(in srgb,var(--c-shade) 75%,transparent) 42%,var(--c-shade) 62%)}
   .v3 .hero-media{background:var(--c-shade)}
+}
+@media (min-width:60rem) and (max-height:45rem){
+  .v3 .hero.hero--full{padding-bottom:var(--s-3)}
 }
