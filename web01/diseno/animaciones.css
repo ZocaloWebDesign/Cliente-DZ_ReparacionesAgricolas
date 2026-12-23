@@ -3,8 +3,9 @@
 
 /* ---------- Header: fondo que aparece al hacer scroll ---------- */
 .top{background:transparent;transition:background-color .2s ease,backdrop-filter .2s ease}
-.top{transition:background-color .35s ease,backdrop-filter .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
-.top.scrolled{background:rgba(16,16,16,.5);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(255,255,255,.14)}
+.top{transition:background-color .35s ease,backdrop-filter .35s ease,border-color .35s ease,transform .35s var(--ease);border-bottom:1px solid transparent}
+/* escondido fuera del hero; si se navega con teclado vuelve a aparecer */
+.top.oculto:not(:has(:focus-visible)){transform:translateY(-100%)}
 .menu a{transition:color .3s ease}
 
 /* ---------- Menú celular: hamburguesa → X ---------- */
@@ -29,7 +30,8 @@
 /* ---------- Botones: el texto rueda y la flecha cruza ---------- */
 .js .btn::after{display:none}
 .btn-txt{position:relative;display:block;overflow:hidden}
-.btn-txt > span{display:block;transition:transform .45s var(--ease)}
+/* el aire arriba y abajo evita que se corten la "g" o la "q" y que asome la copia */
+.btn-txt > span{display:block;line-height:1.6;padding-block:.1em;transition:transform .45s var(--ease)}
 .btn-txt > span + span{position:absolute;left:0;top:100%;width:100%;white-space:nowrap}
 .btn-flecha{position:relative;display:block;flex:none;width:2rem;height:2rem;overflow:hidden;border-radius:4px;background:var(--c-white);color:var(--c-dark-2)}
 .btn--secondary .btn-flecha{background:var(--fg,var(--c-text-light));color:var(--bg,var(--c-dark))}
@@ -51,13 +53,13 @@
 
 /* ---------- Tarjetas del proceso: relleno que sube al pasar el mouse ---------- */
 .paso{overflow:hidden;isolation:isolate}
-.paso::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
+.paso::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c-accent);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
 .paso svg,.paso h3,.paso p{transition:color .4s ease,stroke .4s ease}
 @media(hover:hover){
   .paso:hover::before{transform:scaleY(1)}
-  .paso:hover h3{color:var(--bg)}
-  .paso:hover p{color:var(--c-muted-dark)}
-  .paso:hover svg{stroke:var(--bg)}
+  .paso:hover h3{color:var(--c-on-accent)}
+  .paso:hover p{color:var(--c-on-accent)}
+  .paso:hover svg{stroke:var(--c-gold)}
 }
 
 /* ---------- Servicios: acordeón ---------- */
@@ -65,10 +67,7 @@
 .item .cuerpo{overflow:hidden}
 .visor img{transform-origin:center}
 
-/* ---------- Carrusel de trabajos ---------- */
-.carrusel{overflow-x:auto;padding:0 var(--gutter)}
-.anim .carrusel{overflow:hidden;padding-bottom:0}
-.track{display:flex;gap:var(--s-3);width:max-content;padding-bottom:var(--s-3);will-change:transform}
+/* ---------- Flechas de la galería de trabajos ---------- */
 .car-ctrl{display:none;gap:var(--s-1)}
 .anim .car-ctrl{display:flex}
 .car-ctrl{justify-self:end;gap:.75rem}

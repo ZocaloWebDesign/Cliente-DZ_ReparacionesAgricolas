@@ -1,21 +1,20 @@
 /* BASE — reset, tipografía, temas claro/oscuro, layout */
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--c-dark);color:var(--c-text-light);font-family:var(--f-body);font-size:var(--fs-2);font-weight:var(--fw-1);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--c-gold);outline-offset:3px}
 
-/* Temas: cada sección define sus variables */
+/* Tema: negro principal, rojo secundario (títulos, botones, bloques), amarillo solo en detalles */
 .tema-oscuro{--bg:var(--c-dark);--fg:var(--c-text-light);--mut:var(--c-muted-dark);--line:rgba(255,255,255,.18);--hl:var(--c-gold);--surf:var(--c-dark-2)}
-.tema-claro{--bg:var(--c-light);--fg:var(--c-text-dark);--mut:var(--c-muted-light);--line:rgba(16,16,16,.2);--hl:var(--c-accent);--surf:var(--c-light-2)}
 .sec{background:var(--bg);color:var(--fg);padding-block:var(--s-6);position:relative}
 
 h1,h2,h3{font-family:var(--f-display);font-weight:var(--fw-3);text-transform:uppercase;line-height:var(--lh-tight);letter-spacing:-.005em}
 h2{font-size:var(--fs-4)}
 h3{font-size:var(--fs-3);line-height:1.1}
-.hl{color:var(--hl)}
+.hl{color:var(--c-accent)}
 .lead{font-size:var(--fs-2);color:var(--mut);max-width:42ch}
 .small{font-size:var(--fs-1)}
 .pend{color:var(--mut);font-style:italic}
@@ -26,7 +25,6 @@ h3{font-size:var(--fs-3);line-height:1.1}
 
 /* Fotos */
 .foto{position:relative;overflow:hidden;border-radius:var(--r);background:repeating-linear-gradient(45deg,#1d1d1d,#1d1d1d 14px,#252525 14px,#252525 28px)}
-.tema-claro .foto{background:repeating-linear-gradient(45deg,#e6e6e6,#e6e6e6 14px,#dcdcdc 14px,#dcdcdc 28px)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
 .foto--43{aspect-ratio:4/3}.foto--45{aspect-ratio:4/5}.foto--169{aspect-ratio:16/9}
 

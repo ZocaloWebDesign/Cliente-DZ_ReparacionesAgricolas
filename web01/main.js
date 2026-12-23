@@ -62,3 +62,49 @@ document.querySelectorAll("[data-ev]").forEach(a => a.addEventListener("click", 
 // Antes / después
 const cmp = document.getElementById("cmp");
 if (cmp) cmp.querySelector("input").addEventListener("input", e => cmp.style.setProperty("--p", e.target.value + "%"));
+
+/* Embolsadora: los trabajos suben por un arco y se desvanecen en las puntas.
+   El mouse encima frena de a poco; al salir, arranca despacio. */
+(() => {
+  const grid = document.querySelector(".emb-grid");
+  if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = [...grid.querySelectorAll(".emb-item")];
+  const ancho = matchMedia("(min-width: 1000px)");
+
+  const RADIO = 27;      // en unidades --u
+  const PASO = 19;       // grados entre un trabajo y otro
+  const VISIBLE = 22;    // hasta acá se ve pleno
+  const BORDE = 40;      // acá ya desapareció
+  const VELOCIDAD = 3;   // grados por segundo
+  const FRENADA = 2500;  // ms para frenar o tomar velocidad
+  const VUELTA = PASO * items.length;
+
+  let giro = 0, paso = 1, meta = 1, antes = performance.now();
+  grid.addEventListener("pointerenter", () => (meta = 0));
+  grid.addEventListener("pointerleave", () => (meta = 1));
+
+  const cuadro = (ahora) => {
+    const ms = Math.min(ahora - antes, 100);
+    antes = ahora;
+    paso = meta > paso ? Math.min(meta, paso + ms / FRENADA) : Math.max(meta, paso - ms / FRENADA);
+    giro = (giro + (ms / 1000) * VELOCIDAD * paso * paso * (3 - 2 * paso)) % VUELTA;
+    if (ancho.matches) {
+      items.forEach((li, i) => {
+        const a = ((i * PASO + giro) % VUELTA) - VUELTA / 2; // negativo: abajo, positivo: arriba
+        const rad = (a * Math.PI) / 180;
+        const ver = Math.max(0, Math.min(1, (BORDE - Math.abs(a)) / (BORDE - VISIBLE)));
+        li.style.translate = `calc(var(--u) * ${(-RADIO * Math.cos(rad)).toFixed(3)}) calc(var(--u) * ${(-RADIO * Math.sin(rad)).toFixed(3)})`;
+        li.style.opacity = ver.toFixed(3);
+        li.style.filter = ver < 1 ? `blur(${((1 - ver) * 8).toFixed(2)}px)` : "";
+      });
+    }
+    requestAnimationFrame(cuadro);
+  };
+
+  // en pantallas angostas vuelven a las dos columnas quietas
+  ancho.addEventListener("change", () => {
+    if (!ancho.matches) items.forEach((li) => li.removeAttribute("style"));
+  });
+  grid.classList.add("arco");
+  requestAnimationFrame(cuadro);
+})();

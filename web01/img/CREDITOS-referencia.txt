@@ -8,3 +8,5 @@ palas 1570410147780-c3c9789ed623 | pala-fabricacion 1626029322247-bfeff961e73b
 taller 1676018366904-c083ed678e60 | diego 1670927519969-dc5065aa5641 (persona generica, NO es Diego)
 trabajo-4 1675640433299-ea7c9d56723c | trabajo-5 1571509107684-7e3034a90012 | trabajo-6 1718470684824-3c53a74523bc
 antes 1685474442734-bb453f03060d | despues 1599256871489-f65ec878ac36 (no son la misma pieza)
+
+hero-campo (fondo del hero) | Unsplash 1655817683086-c052b65f781f

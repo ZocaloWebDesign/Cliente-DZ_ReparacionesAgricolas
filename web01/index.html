@@ -36,8 +36,8 @@
     <nav aria-label="Principal"><ul class="menu" id="menu">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#palas">Embolsadoras</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
-      <li><a href="#palas">Palas</a></li>
       <li><a href="#zona">Dónde estamos</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul></nav>
@@ -50,26 +50,22 @@
 
 <!-- 1. HERO -->
 <section class="sec hero tema-oscuro" data-wa="Hola, quiero mi presupuesto.">
-  <!-- FOTO: img/hero.jpg · 1600x1000 · Diego reparando a campo (se oscurece sola) -->
-  <div class="hero-bg"><img src="img/hero.jpg" alt="" fetchpriority="high" onerror="this.remove()"></div>
+  <!-- FOTO: img/hero-campo.jpg · apaisada, con cielo libre arriba para el texto -->
+  <div class="hero-bg"><img src="img/hero-campo.jpg" alt="" fetchpriority="high" onerror="this.remove()"></div>
   <div class="hero-cover"></div>
   <div class="wrap">
-    <h1><span class="gigante"><span class="linea">Reparaciones</span> <span class="linea">agrícolas</span></span><span class="sr"> DZ en San Francisco, Córdoba: tu maquinaria agrícola de nuevo trabajando</span></h1>
-    <div class="hero-fila">
-      <a class="badge-cta wa-link" href="#" data-section="hero" aria-label="Quiero mi presupuesto">
-        <svg class="giro" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#circ" textLength="472" lengthAdjust="spacing">QUIERO MI PRESUPUESTO • QUIERO MI PRESUPUESTO •</textPath></text></svg>
-        <svg class="flecha-c" viewBox="0 0 13 11" aria-hidden="true"><path d="M.43 9.8 11.34 2.16M9.92 10.23l1.42-8.07L3.28.74"/></svg>
-      </a>
-      <div class="hero-txt">
-        <p class="lema" aria-hidden="true">Tu maquinaria agrícola de nuevo trabajando</p>
-        <p>Taller de reparación y fabricación de implementos agrícolas en San Francisco, Córdoba. Vamos hasta tu campo.</p>
-      </div>
+    <p class="hero-lugar">San Francisco, Córdoba</p>
+    <h1>Reparación de maquinaria <span class="corte">agrícola</span></h1>
+    <p class="hero-bajada">Reparamos y fabricamos implementos. <span class="corte">En el taller o directamente en tu campo.</span></p>
+    <div class="hero-acciones">
+      <a class="btn btn--primary wa-link" href="#" data-section="hero">Quiero mi presupuesto</a>
+      <a class="btn btn--secondary" data-ev="click_mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bofelli+y+Gonz%C3%A1lez,+San+Francisco,+C%C3%B3rdoba">Cómo llegar</a>
     </div>
   </div>
 </section>
 
 <!-- 2. CÓMO TRABAJAMOS -->
-<section class="sec proceso tema-claro" id="como" data-wa="Hola, quiero mi presupuesto.">
+<section class="sec proceso tema-oscuro" id="como" data-wa="Hola, quiero mi presupuesto.">
   <div class="wrap">
     <div class="cab">
       <h2>De tu llamado a la <span class="hl">máquina lista</span></h2>
@@ -96,8 +92,104 @@
   </div>
 </section>
 
+<!-- MARQUESINA DE MARCAS: la segunda lista es la copia que permite el bucle -->
+<div class="marcas">
+  <div class="marquesina">
+    <div class="marq-pista">
+      <ul aria-label="Marcas de maquinaria agrícola"><li><img class="m-johndeere" src="img/marcas/johndeere-bn.svg" alt="John Deere"></li><li><img class="m-caseih" src="img/marcas/caseih-bn.png" alt="Case IH"></li><li><img class="m-newholland" src="img/marcas/newholland-bn.png" alt="New Holland"></li><li><img class="m-massey" src="img/marcas/massey-bn.png" alt="Massey Ferguson"></li><li><img class="m-pauny" src="img/marcas/pauny-bn.png" alt="Pauny"></li><li><img class="m-deutz" src="img/marcas/deutz.svg" alt="Deutz-Fahr"></li><li><img class="m-agrometal" src="img/marcas/agrometal-bn.png" alt="Agrometal"></li><li><img class="m-crucianelli" src="img/marcas/crucianelli-bn.png" alt="Crucianelli"></li><li><img class="m-mainero" src="img/marcas/mainero-bn.png" alt="Mainero"></li><li><img class="m-akron" src="img/marcas/akron-bn.png" alt="Akron"></li></ul>
+      <ul aria-hidden="true"><li><img class="m-johndeere" src="img/marcas/johndeere-bn.svg" alt=""></li><li><img class="m-caseih" src="img/marcas/caseih-bn.png" alt=""></li><li><img class="m-newholland" src="img/marcas/newholland-bn.png" alt=""></li><li><img class="m-massey" src="img/marcas/massey-bn.png" alt=""></li><li><img class="m-pauny" src="img/marcas/pauny-bn.png" alt=""></li><li><img class="m-deutz" src="img/marcas/deutz.svg" alt=""></li><li><img class="m-agrometal" src="img/marcas/agrometal-bn.png" alt=""></li><li><img class="m-crucianelli" src="img/marcas/crucianelli-bn.png" alt=""></li><li><img class="m-mainero" src="img/marcas/mainero-bn.png" alt=""></li><li><img class="m-akron" src="img/marcas/akron-bn.png" alt=""></li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4. SERVICIOS -->
+<!-- FOTOS: img/serv-sembradoras.jpg · img/serv-cementado.jpg · img/serv-palas.jpg · 1500x1000, fondo negro -->
+<section class="sec mision tema-oscuro" id="servicios" data-wa="Hola, quiero consultar por una reparación.">
+  <div class="wrap">
+    <div class="mis-fila">
+      <div class="mis-txt">
+        <p class="mis-tag">Nuestros servicios</p>
+        <h2>Lo que hacemos</h2>
+        <div class="feat">
+          <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="18" cy="18" r="3"/><path d="M4 13V9h9l2 6M9 9V4h4v5"/></svg></span>
+          <p><strong>Sembradoras y tractores.</strong> Reparación en el taller, lista para la próxima campaña.</p>
+        </div>
+        <div class="feat">
+          <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-3-3z"/></svg></span>
+          <p><strong>Soldadura y refuerzos.</strong> Reparamos piezas rotas o vencidas para que la máquina vuelva a trabajar.</p>
+        </div>
+        <div class="mis-acciones">
+          <a class="mis-btn wa-link" href="#" data-section="servicios" data-msg="Hola, quiero consultar por una sembradora.">Consultar por sembradora</a>
+          <a class="mis-btn wa-link" href="#" data-section="servicios" data-msg="Hola, quiero consultar por un tractor.">Consultar por tractor</a>
+        </div>
+      </div>
+      <div class="mis-img"><span>Foto 1 · Sembradoras y tractores<br>1500 × 1000</span><img src="img/serv-sembradoras.jpg" alt="Reparación de sembradoras y tractores" loading="lazy" onerror="this.remove()"></div>
+    </div>
+
+    <div class="mis-fila mis-fila--inv">
+      <div class="mis-txt">
+        <div class="feat">
+          <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/></svg></span>
+          <p><strong>Cementado de cuchillas y sinfines.</strong> Piezas más duras frente al desgaste.</p>
+        </div>
+        <div class="feat">
+          <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <p><strong>Duran más y paran menos.</strong> Para que no pierdas días en plena campaña.</p>
+        </div>
+        <div class="mis-acciones">
+          <a class="mis-btn wa-link" href="#" data-section="servicios" data-msg="Hola, quiero consultar por cementado de cuchillas o sinfines.">Consultar por cementado</a>
+        </div>
+      </div>
+      <div class="mis-img"><span>Foto 2 · Cementado<br>1500 × 1000</span><img src="img/serv-cementado.jpg" alt="Cementado de cuchillas y sinfines" loading="lazy" onerror="this.remove()"></div>
+    </div>
+
+    <div class="mis-fila">
+      <div class="mis-txt">
+        <div class="feat">
+          <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5v11l3 3h12l3-5H8V5z"/></svg></span>
+          <p><strong>Palas frontales a medida.</strong> Fabricadas a pedido según tu tractor y tu trabajo.</p>
+        </div>
+        <div class="feat">
+          <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 20 4 4zM8 16h4l-4-4z"/></svg></span>
+          <p><strong>Con planos de ingeniería.</strong> Fabricadas y probadas en nuestro taller.</p>
+        </div>
+        <div class="mis-acciones">
+          <a class="mis-btn wa-link" href="#" data-section="servicios" data-msg="Hola, quiero consultar por una pala frontal.">Consultar por pala frontal</a>
+        </div>
+      </div>
+      <div class="mis-img"><span>Foto 3 · Palas frontales<br>1500 × 1000</span><img class="recorte" src="img/serv-palas.png" alt="Pala frontal montada en su cargador" loading="lazy" onerror="this.remove()"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EMBOLSADORAS -->
+<section class="sec palas tema-oscuro" id="palas" data-wa="Hola, quiero presupuesto para reparar mi embolsadora.">
+  <div class="wrap">
+    <h2><span class="renglon">Reparación de embolsadoras</span> <span class="hl renglon">para que no pares en cosecha</span></h2>
+    <p class="emb-bajada">Revisamos y reparamos cada parte, <strong>para que tu embolsadora llegue lista a la campaña.</strong> Trabajamos en el taller o a campo, donde esté tu máquina.</p>
+    <div class="emb-grid">
+      <!-- FOTO: img/embolsadora.png · PNG sin fondo -->
+      <div class="emb-foto"><img src="img/embolsadora.png" alt="Embolsadora de granos" loading="lazy" width="1307" height="1100"></div>
+      <ul class="emb-lado">
+        <li class="emb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg><span>Túnel, sinfín<br>y rotor</span></li>
+        <li class="emb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Frenos y tensión<br>de la bolsa</span></li>
+        <li class="emb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10v6H3zM13 12h8M18 9v6"/></svg><span>Hidráulica, rodados<br>y chasis</span></li>
+      </ul>
+      <ul class="emb-lado emb-lado--der">
+        <li class="emb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-3-3z"/></svg><span>Soldadura<br>y refuerzos</span></li>
+        <li class="emb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8.500 14l2.500 2.500 4.500-5"/></svg><span>Revisión antes<br>de la campaña</span></li>
+        <li class="emb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>En el taller<br>o a campo</span></li>
+      </ul>
+    </div>
+    <div class="emb-cta">
+      <a class="btn btn--primary wa-link" href="#" data-section="embolsadoras" data-msg="Hola, quiero consultar por una embolsadora.">Consultar por embolsadora</a>
+    </div>
+  </div>
+</section>
+
 <!-- 3. DIEGO / POR QUÉ DZ -->
-<section class="sec about tema-claro" id="nosotros" style="padding-top:0">
+<section class="sec about tema-oscuro" id="nosotros">
   <div class="wrap split">
     <!-- FOTO: img/taller.jpg · 1600x900 -->
     <div class="foto foto--43"><img src="img/taller.jpg" alt="Taller DZ Implementos Agrícolas" loading="lazy" onerror="this.remove()"></div>
@@ -112,43 +204,6 @@
       </ul>
       <a class="link wa-link" href="#" data-section="nosotros" data-msg="Hola Diego, quiero consultarte por una reparación.">Escribile a Diego →</a>
     </div>
-  </div>
-</section>
-
-<!-- 4. SERVICIOS -->
-<section class="sec servicios tema-oscuro" id="servicios" data-wa="Hola, quiero consultar por una reparación.">
-  <div class="wrap">
-    <div class="split">
-      <div class="izq">
-      <h2><span class="renglon">Todo lo que hacemos</span> <span class="hl renglon">por tu máquina</span></h2>
-      <div class="acc">
-        <div class="item" data-on data-img="0">
-          <button type="button" aria-expanded="true">Cementado <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
-          <div class="cuerpo"><div><p>Cuchillas y sinfines más duros, que duran más y paran menos.</p></div></div>
-        </div>
-        <div class="item" data-img="1">
-          <button type="button" aria-expanded="false">Sembradoras y tractores <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
-          <div class="cuerpo"><div><p>Reparación en el taller, lista para la próxima campaña.</p></div></div>
-        </div>
-        <div class="item" data-img="2">
-          <button type="button" aria-expanded="false">Trabajos a campo <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
-          <div class="cuerpo"><div><p>Vamos hasta donde está tu máquina, sin que tengas que moverla.</p></div></div>
-        </div>
-        <div class="item" data-img="3">
-          <button type="button" aria-expanded="false">Palas frontales <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
-          <div class="cuerpo"><div><p>Fabricadas a pedido para tu tractor, con planos de ingeniería.</p></div></div>
-        </div>
-      </div>
-      </div>
-      <!-- FOTOS: cementado.jpg · sembradoras.jpg · campo.jpg · palas.jpg · 1200x900 (se recortan a 4:5) -->
-      <div class="visor" id="visor">
-        <img class="on" src="img/cementado.jpg" alt="Cementado de cuchillas y sinfines" onerror="this.remove()">
-        <img src="img/sembradoras.jpg" alt="Reparación de sembradoras y tractores" loading="lazy" onerror="this.remove()">
-        <img src="img/campo.jpg" alt="Trabajos a campo" loading="lazy" onerror="this.remove()">
-        <img src="img/palas.jpg" alt="Palas frontales a medida" loading="lazy" onerror="this.remove()">
-      </div>
-    </div>
-    <p class="nota"><strong>Importante:</strong> no reparamos cosechadoras.</p>
   </div>
 </section>
 
@@ -198,44 +253,59 @@
 </section>
 
 <!-- 5. TRABAJOS -->
-<section class="sec trabajos tema-claro" id="trabajos" data-wa="Hola, vi sus trabajos y quiero mi presupuesto." style="padding-inline:0">
+<section class="sec trabajos tema-oscuro" id="trabajos" data-wa="Hola, vi sus trabajos y quiero mi presupuesto." style="padding-inline:0">
   <div class="wrap">
     <div class="cab">
-      <h2>Trabajos <span class="hl">reales</span>, hechos en taller y a campo</h2>
+      <div>
+        <h2>Trabajos <span class="hl">reales</span>, hechos en taller y a campo</h2>
+        <p class="lead">Soldadura, reparación y fabricación, en el taller de San Francisco o directamente en tu campo.</p>
+      </div>
       <div class="car-ctrl"><button class="car-btn" type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><button class="car-btn" type="button" data-next aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
     </div>
   </div>
-  <div class="carrusel">
-  <div class="track">
-    <!-- FOTOS: img/trabajo-1.jpg … trabajo-6.jpg · 1200x900 (4:3) -->
-    <div class="foto"><img src="img/trabajo-1.jpg" alt="Trabajo realizado 1" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="img/trabajo-2.jpg" alt="Trabajo realizado 2" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="img/trabajo-3.jpg" alt="Trabajo realizado 3" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="img/trabajo-4.jpg" alt="Trabajo realizado 4" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="img/trabajo-5.jpg" alt="Trabajo realizado 5" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="img/trabajo-6.jpg" alt="Trabajo realizado 6" loading="lazy" onerror="this.remove()"></div>
-  </div>
-  </div>
-</section>
-
-<!-- 6. PALAS FRONTALES -->
-<section class="sec palas tema-oscuro" id="palas" data-wa="Hola, quiero presupuesto para una pala frontal.">
-  <div class="wrap split">
-    <div>
-      <h2>Palas frontales <span class="hl">hechas para tu tractor</span></h2>
-      <p class="lead">Fabricamos a pedido, con planos realizados por un ingeniero. Cada pala se hace según tu tractor y tu trabajo.</p>
-      <ul class="checks">
-        <li>Planos de ingeniería</li>
-        <li>Medidas a pedido, según tu máquina</li>
-        <li>Fabricada y probada en nuestro taller</li>
-      </ul>
-      <a class="btn btn--primary wa-link" href="#" data-section="palas" data-msg="Hola, quiero presupuesto para una pala frontal.">Quiero mi presupuesto</a>
-    </div>
-    <div class="apila">
-      <!-- FOTOS: img/pala-fabricacion.jpg · img/pala-plano.jpg · 1200x900 (4:3) -->
-      <div class="foto foto--43"><img src="img/pala-fabricacion.jpg" alt="Pala frontal fabricada a medida" loading="lazy" onerror="this.remove()"></div>
-      <div class="foto foto--43"><img src="img/pala-plano.jpg" alt="Plano de ingeniería de la pala" loading="lazy" onerror="this.remove()"></div>
-    </div>
+  <!-- FOTOS: img/trabajo-1.jpg … trabajo-6.jpg · los textos van junto a cada foto -->
+  <ul class="tr-pista" id="trPista">
+    <li class="tr-card">
+      <a class="wa-link" href="#" data-section="trabajos" data-msg="Hola, vi sus trabajos de soldadura y armado y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajo-1.jpg" alt="Soldadura y armado" loading="lazy" draggable="false" onerror="this.remove()">
+        <span class="tr-txt"><span class="tr-tit">Soldadura y armado</span><span class="tr-desc">Reparamos piezas rotas o vencidas para que la máquina vuelva a trabajar.</span><span class="tr-mas">Quiero algo así <span aria-hidden="true">→</span></span></span>
+      </a>
+    </li>
+    <li class="tr-card">
+      <a class="wa-link" href="#" data-section="trabajos" data-msg="Hola, vi sus trabajos de corte y ajuste de piezas y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajo-2.jpg" alt="Corte y ajuste de piezas" loading="lazy" draggable="false" onerror="this.remove()">
+        <span class="tr-txt"><span class="tr-tit">Corte y ajuste</span><span class="tr-desc">Preparamos cada pieza en el taller antes de montarla.</span><span class="tr-mas">Quiero algo así <span aria-hidden="true">→</span></span></span>
+      </a>
+    </li>
+    <li class="tr-card">
+      <a class="wa-link" href="#" data-section="trabajos" data-msg="Hola, vi sus trabajos de soldadura en el lugar y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajo-3.jpg" alt="Soldadura en el lugar" loading="lazy" draggable="false" onerror="this.remove()">
+        <span class="tr-txt"><span class="tr-tit">Soldadura en el lugar</span><span class="tr-desc">Vamos hasta donde está la máquina, sin que tengas que moverla.</span><span class="tr-mas">Quiero algo así <span aria-hidden="true">→</span></span></span>
+      </a>
+    </li>
+    <li class="tr-card">
+      <a class="wa-link" href="#" data-section="trabajos" data-msg="Hola, vi sus trabajos en tractores y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajo-4.jpg" alt="Tractores" loading="lazy" draggable="false" onerror="this.remove()">
+        <span class="tr-txt"><span class="tr-tit">Tractores</span><span class="tr-desc">Reparación en el taller, lista para la próxima campaña.</span><span class="tr-mas">Quiero algo así <span aria-hidden="true">→</span></span></span>
+      </a>
+    </li>
+    <li class="tr-card">
+      <a class="wa-link" href="#" data-section="trabajos" data-msg="Hola, vi sus trabajos a campo y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajo-5.jpg" alt="Trabajos a campo" loading="lazy" draggable="false" onerror="this.remove()">
+        <span class="tr-txt"><span class="tr-tit">Trabajos a campo</span><span class="tr-desc">Resolvemos la rotura en el lote para que no pierdas días.</span><span class="tr-mas">Quiero algo así <span aria-hidden="true">→</span></span></span>
+      </a>
+    </li>
+    <li class="tr-card">
+      <a class="wa-link" href="#" data-section="trabajos" data-msg="Hola, vi sus trabajos en implementos y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajo-6.jpg" alt="Implementos" loading="lazy" draggable="false" onerror="this.remove()">
+        <span class="tr-txt"><span class="tr-tit">Implementos</span><span class="tr-desc">Reparación y fabricación a medida para tu tractor.</span><span class="tr-mas">Quiero algo así <span aria-hidden="true">→</span></span></span>
+      </a>
+    </li>
+  </ul>
+  <div class="tr-puntos" id="trPuntos"></div>
+  <div class="wrap tr-consulta">
+    <p>¿No encontrás el trabajo que necesitás?</p>
+    <a class="btn btn--primary wa-link" href="#" data-section="trabajos" data-msg="Hola, no encontré en la web el trabajo que necesito y quiero consultar.">Consultar</a>
   </div>
 </section>
 

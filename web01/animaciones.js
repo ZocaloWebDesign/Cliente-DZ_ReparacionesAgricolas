@@ -19,13 +19,19 @@
   const top = $("header.top");
   const heroEl0 = $(".hero");
   // vidrio (glass) recién cuando se termina el hero y la sección de abajo llega al encabezado
-  const onScroll = () => top.classList.toggle("scrolled", scrollY > (heroEl0 ? heroEl0.offsetHeight - top.offsetHeight : 10));
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // pasado el hero el encabezado se esconde; al volver al hero reaparece
+  const onScroll = () => {
+    const paso = scrollY > (heroEl0 ? heroEl0.offsetHeight - top.offsetHeight : 10);
+    if (paso && !top.classList.contains("oculto") && top.classList.contains("open")) setMenu(false);
+    top.classList.toggle("oculto", paso);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
   const mb = $(".menu-btn");
   const setMenu = o => { top.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú"); };
   mb.addEventListener("click", () => setMenu(!top.classList.contains("open")));
   $$(".menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => e.key === "Escape" && setMenu(false));
+  onScroll();
 
   /* Menú: marca en amarillo la sección que se está viendo */
   const enlaces = $$(".menu a");
@@ -74,46 +80,51 @@
   }});
   qa.forEach(it => { const o = it.classList.contains("on"); it.style.opacity = o ? 1 : .6; if (G && !reduce) G.set($(".plus", it), { rotation: o ? 90 : 0 }); });
 
-  // Servicios: acordeón + la foto cambia al pasar el mouse / abrir
-  const items = $$(".servicios .item"), imgs = $$("#visor img");
-  let activo = 0;
-  function mostrar(i) {
-    imgs.forEach((im, k) => {
-      if (G && !reduce) G.to(im, { opacity: k === i ? 1 : 0, scale: k === i ? 1 : .75, duration: k === i ? .3 : .25, ease: "power1.out", overwrite: "auto" });
-      else { im.style.opacity = k === i ? 1 : 0; }
-    });
-  }
-  accordion(items, it => $(".cuerpo", it), { onToggle: (it, o) => { if (o) { activo = +it.dataset.img; mostrar(activo); } } });
-  items.forEach(it => {
-    it.addEventListener("mouseenter", () => mostrar(+it.dataset.img));
-    it.addEventListener("mouseleave", () => mostrar(activo));
-  });
-  if (G && !reduce) imgs.forEach((im, k) => G.set(im, { opacity: k === 0 ? 1 : 0, scale: k === 0 ? 1 : .75 }));
-
   if (!G) return;                       // sin GSAP: contenido visible y estático
   root.classList.add("anim");
 
-  /* ---------- 4. Carrusel de trabajos: flechas, bucle infinito y swipe ---------- */
-  const track = $(".track");
-  if (track) {
-    const orig = $$(".foto", track), n = orig.length;
-    orig.forEach(s => track.appendChild(s.cloneNode(true)));
-    let cur = 0, busy = false;
-    const paso = () => orig[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 24);
-    const mover = d => {
-      if (busy) return; busy = true; cur += d;
-      if (cur < 0) { cur = n - 1; G.set(track, { x: -n * paso() }); }
-      G.to(track, { x: -cur * paso(), duration: reduce ? 0 : .7, ease: "power3.inOut", onComplete: () => {
-        if (cur >= n) { cur = 0; G.set(track, { x: 0 }); }
-        busy = false;
-      }});
+  /* ---------- 4. Galería de trabajos: flechas, puntos y arrastre ---------- */
+  const trPista = $("#trPista");
+  if (trPista) {
+    const cards = $$(".tr-card", trPista), puntos = $("#trPuntos");
+    const prev = $("[data-prev]"), next = $("[data-next]");
+    const max = () => trPista.scrollWidth - trPista.clientWidth;
+    const paso = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const actual = () => trPista.scrollLeft >= max() - 2 ? puntos.children.length - 1 : Math.round(trPista.scrollLeft / paso());
+    const ir = i => trPista.scrollTo({ left: Math.min(i * paso(), max()), behavior: reduce ? "auto" : "smooth" });
+    const pinta = () => {
+      const i = actual();
+      [...puntos.children].forEach((p, k) => p.setAttribute("aria-current", k === i));
+      prev.disabled = trPista.scrollLeft <= 2;
+      next.disabled = trPista.scrollLeft >= max() - 2;
     };
-    $("[data-next]").addEventListener("click", () => mover(1));
-    $("[data-prev]").addEventListener("click", () => mover(-1));
-    addEventListener("resize", () => G.set(track, { x: -cur * paso() }));
-    let x0 = null;
-    track.addEventListener("pointerdown", e => x0 = e.clientX);
-    addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) mover(e.clientX < x0 ? 1 : -1); x0 = null; });
+    // un punto por cada posición a la que se puede llegar
+    const arma = () => {
+      const n = Math.ceil((max() - 2) / paso()) + 1;
+      puntos.replaceChildren(...Array.from({ length: n }, (_, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-label", "Ir al trabajo " + (i + 1));
+        b.addEventListener("click", () => ir(i));
+        return b;
+      }));
+      pinta();
+    };
+    prev.addEventListener("click", () => ir(actual() - 1));
+    next.addEventListener("click", () => ir(actual() + 1));
+    trPista.addEventListener("scroll", pinta, { passive: true });
+    addEventListener("resize", arma);
+    arma();
+    // arrastre con el mouse (con el dedo ya desliza solo)
+    let x0 = null, inicio = 0, movido = false;
+    trPista.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button) return; x0 = e.clientX; inicio = trPista.scrollLeft; movido = false; });
+    addEventListener("pointermove", e => {
+      if (x0 === null) return;
+      if (Math.abs(e.clientX - x0) > 5) { movido = true; trPista.classList.add("arrastrando"); }
+      if (movido) trPista.scrollLeft = inicio + x0 - e.clientX;
+    });
+    addEventListener("pointerup", () => { x0 = null; trPista.classList.remove("arrastrando"); });
+    // si fue un arrastre, no abrir WhatsApp
+    trPista.addEventListener("click", e => { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
   }
 
   /* ---------- Equipos: flechas del carrusel (funciona también sin movimiento) ---------- */
@@ -226,15 +237,27 @@
 
   /* ---------- 9. Imágenes: aparecen subiendo ---------- */
   $$(".sec:not(.hero) > .wrap .foto, .visor, .mapa, .cmp").forEach(el => {
-    if (el.closest(".track")) return;
+    if (el.closest(".tr-pista")) return;
     G.fromTo(el, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .6, delay: .1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+  });
+
+  /* Servicios: cada foto llega desde el costado en el que está (en celular, alternadas) */
+  $$(".mis-fila").forEach(fila => {
+    const desde = fila.classList.contains("mis-fila--inv") ? -1 : 1;   // -1 izquierda, 1 derecha
+    const llegada = G.fromTo($(".mis-img", fila), { opacity: 0, x: () => desde * innerWidth * .35 },
+      { opacity: 1, x: 0, duration: 1.1, ease: "power3.out", paused: true });
+    // se repite cada vez que se llega bajando; subiendo la foto queda quieta
+    // arranca cuando la foto ya está a la vista, un poco antes del centro de la pantalla
+    ScrollTrigger.create({ trigger: $(".mis-img", fila), start: "center 75%", onEnter: () => llegada.restart() });
+    // vuelve al punto de partida recién cuando la fila ya salió por abajo de la pantalla
+    ScrollTrigger.create({ trigger: fila, start: "top bottom", onLeaveBack: () => llegada.pause(0) });
   });
 
   /* ---------- 10. Bloques: aparecen de a poco y desde el desenfoque, como los títulos ----------
      Listas (acordeones, checks, preguntas, formulario): de arriba hacia abajo.
      Tarjetas en fila (cifras, equipos, fotos de trabajos): de izquierda a derecha. */
-  const vertical = $$(".checks li, .nota, .acc .item, .qa-item, dl dt, dl dd, form > *, .pie .wrap > div, .zona .btn, .palas .btn, .about .link");
-  const horizontal = $$(".track .foto");
+  const vertical = $$(".checks li, .nota, .feat, .qa-item, dl dt, dl dd, form > *, .pie .wrap > div, .zona .btn, .emb-foto img, .palas .btn, .about .link");
+  const horizontal = $$(".tr-card");
   G.set(vertical, { opacity: 0, y: 40, filter: "blur(12px)" });
   G.set(horizontal, { opacity: 0, x: -70, filter: "blur(12px)" });
   [vertical, horizontal].forEach(grupo => ScrollTrigger.batch(grupo, { start: "top 90%", once: true,
