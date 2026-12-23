@@ -1,12 +1,12 @@
 /* DZ · Sistema Zócalo. Para otro cliente se cambian solo colores y fuentes. */
 :root{
-  /* Color: fondo blanco · rojo y dorado de la auditoría */
-  --c-bg:#FFFFFF;
+  /* Color: fondo crema, tarjetas blancas · rojo y dorado de la auditoría */
+  --c-bg:#F4EFE4;
   --c-surface:#FFFFFF;
   --c-ink:#1B1B1B;
   --c-ink-deep:color-mix(in srgb,#1B1B1B 70%,#000);
-  --c-soft:color-mix(in srgb,#1B1B1B 78%,#FFFFFF);
-  --c-line:color-mix(in srgb,#1B1B1B 16%,#FFFFFF);
+  --c-soft:color-mix(in srgb,#1B1B1B 78%,#F4EFE4);
+  --c-line:color-mix(in srgb,#1B1B1B 16%,#F4EFE4);
   --c-line-dark:color-mix(in srgb,#F4EFE4 22%,#1B1B1B);
   --c-soft-dark:color-mix(in srgb,#F4EFE4 80%,#1B1B1B);
   --c-gold:#D1AA3C;
@@ -280,7 +280,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .home .top .btn--arrow .ico{display:none}
 }
 
-/* Debajo de la portada todo va sobre blanco (pedido del cliente) */
+/* Debajo de la portada: fondo crema (--c-bg) y tarjetas blancas (--c-surface) */
 .sec + .sec{border-top:1px solid var(--c-line)}
 .sec .eyebrow,.cierre .eyebrow{color:var(--c-accent)}
 .sec.band{background:var(--c-bg);color:var(--c-ink)}
@@ -332,7 +332,7 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 .sec#datos{background:var(--c-accent);color:var(--c-on-accent)}
 #datos .sec-head .eyebrow,#datos .lead{color:var(--c-on-accent)}
 #datos .entrada{margin-bottom:var(--s-12)}
-#datos .maquina--tractor::after{left:-100vw;right:-1.5rem;top:calc(100% - 4px);bottom:auto;height:1.25rem;border-radius:0 var(--radius-pill) var(--radius-pill) 0;background:var(--c-surface);transform:none}
+#datos .maquina--tractor::after{left:-100vw;right:-1rem;top:calc(100% - 4px);bottom:auto;height:1.25rem;border-radius:0 var(--radius-pill) var(--radius-pill) 0;background:var(--c-surface);transform:none}
 #datos .maquina--tractor::before{content:"";position:absolute;z-index:1;left:6%;right:4%;top:calc(100% - 8px);bottom:auto;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgb(27 27 27 / .35),transparent);opacity:var(--p,1)}
 #datos .maquina--tractor .carro{filter:drop-shadow(0 12px 14px rgb(27 27 27 / .45))}
 #datos .dato{background:var(--c-surface);color:var(--c-ink);border:0;border-radius:var(--radius-lg);padding:var(--s-4) var(--s-3);box-shadow:var(--shadow-lg)}
@@ -341,3 +341,18 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 .wa-float{box-shadow:0 0 0 2px var(--c-surface),var(--shadow-md)}
 #datos .dato.in{transition:opacity .6s var(--ease) calc(var(--i,0) * 70ms),transform .3s var(--ease),box-shadow .3s var(--ease)}
 @media (hover:hover){#datos .dato:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 32px 60px -18px rgb(27 27 27 / .55)}}
+
+/* Fondo crema: tarjetas blancas */
+.sec.band .serv{background:var(--c-surface)}
+/* La foto de la embolsadora trae fondo blanco: se funde con el crema */
+#embolsadoras .carro{mix-blend-mode:multiply}
+/* Segundo lema, en pareja con el H1 de la portada */
+#datos h2{font:400 var(--fs-5)/1.02 var(--f-body);letter-spacing:-.045em}
+#datos h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;letter-spacing:-.05em}
+/* Trabajos: banda oscura, tarjetas blancas */
+.sec.band#trabajos{background:var(--c-ink);color:var(--c-bg);border-top:0}
+#trabajos + .sec{border-top:0}
+#trabajos .eyebrow{color:var(--c-gold)}
+#trabajos .caso{color:var(--c-ink);border:0;box-shadow:var(--shadow-lg)}
+#trabajos .caso .eyebrow,#trabajos .caso dt{color:var(--c-gold-ink)}
+.sec.band#trabajos :focus-visible{outline-color:var(--c-gold)}
