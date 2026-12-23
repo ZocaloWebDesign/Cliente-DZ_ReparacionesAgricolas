@@ -56,7 +56,13 @@ if (maquinas.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) 
     pendiente = false;
     maquinas.forEach(m => {
       const t = Math.min(1, Math.max(0, (innerHeight - m.getBoundingClientRect().top) / (innerHeight * .7)));
-      m.style.setProperty("--p", (1 - (1 - t) ** 3).toFixed(3));
+      const p = 1 - (1 - t) ** 3;
+      m.style.setProperty("--p", p.toFixed(3));
+      // cada rueda gira lo que recorre: ángulo = distancia / radio
+      const x = (1 - p) * (m.dataset.entra === "izq" ? -1 : 1) * innerWidth * .6;
+      m.querySelectorAll(".rueda").forEach(r => {
+        if (r.offsetWidth) r.style.setProperty("--giro", (x / (r.offsetWidth / 2)).toFixed(3) + "rad");
+      });
     });
   };
   const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
