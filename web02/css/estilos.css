@@ -1,12 +1,12 @@
 /* DZ · Sistema Zócalo. Para otro cliente se cambian solo colores y fuentes. */
 :root{
-  /* Color: 60 crema · 30 negro (bandas) · 10 rojo (solo botón de presupuesto) */
-  --c-bg:#F4EFE4;
+  /* Color: fondo blanco · rojo y dorado de la auditoría */
+  --c-bg:#FFFFFF;
   --c-surface:#FFFFFF;
   --c-ink:#1B1B1B;
   --c-ink-deep:color-mix(in srgb,#1B1B1B 70%,#000);
-  --c-soft:color-mix(in srgb,#1B1B1B 78%,#F4EFE4);
-  --c-line:color-mix(in srgb,#1B1B1B 16%,#F4EFE4);
+  --c-soft:color-mix(in srgb,#1B1B1B 78%,#FFFFFF);
+  --c-line:color-mix(in srgb,#1B1B1B 16%,#FFFFFF);
   --c-line-dark:color-mix(in srgb,#F4EFE4 22%,#1B1B1B);
   --c-soft-dark:color-mix(in srgb,#F4EFE4 80%,#1B1B1B);
   --c-gold:#D1AA3C;
@@ -279,3 +279,28 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu a,.home .menu a{padding-inline:var(--s-1);font-size:var(--fs-1)}
   .home .top .btn--arrow .ico{display:none}
 }
+
+/* Debajo de la portada todo va sobre blanco (pedido del cliente) */
+.sec + .sec{border-top:1px solid var(--c-line)}
+.sec .eyebrow,.cierre .eyebrow{color:var(--c-accent)}
+.sec.band{background:var(--c-bg);color:var(--c-ink)}
+.sec.band .lead,.sec.band .note,.sec.band .serv p{color:var(--c-soft)}
+.sec.band .btn--secondary{color:var(--c-ink);border-color:var(--c-ink)}
+.sec.band :focus-visible,.foot :focus-visible{outline-color:var(--c-gold-ink)}
+.sec.band .serv{border-color:var(--c-line);border-top:3px solid var(--c-gold)}
+.sec.band .serv--top{background:var(--c-surface);border:2px solid var(--c-accent);box-shadow:var(--shadow-md)}
+.sec.band .checks li{border-color:var(--c-line)}
+.sec.band .checks li::before{border-color:var(--c-accent)}
+.dato strong,.faq summary::after{color:var(--c-accent)}
+.pasos li::before{background:var(--c-accent);color:var(--c-on-accent)}
+.checks li::before{border-color:var(--c-accent)}
+.caso,.card,.aviso{border:1px solid var(--c-line)}
+.card{border-top:3px solid var(--c-gold)}
+.aviso{border-left:4px solid var(--c-gold)}
+.cierre .panel{border:1px solid var(--c-line);border-top:6px solid var(--c-accent)}
+.foot{background:var(--c-bg);color:var(--c-ink);border-top:4px solid var(--c-gold)}
+.foot h2{color:var(--c-accent)}
+.foot dt,.legal{color:var(--c-soft)}
+.legal{border-color:var(--c-line)}
+.giant{color:var(--c-accent);opacity:.07}
+.home .menu a:hover{background:color-mix(in srgb,var(--c-gold) 22%,var(--c-surface))}
