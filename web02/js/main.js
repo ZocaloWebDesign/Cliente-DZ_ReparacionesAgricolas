@@ -47,3 +47,20 @@ if (top_) {
   addEventListener("keydown", solid);
   solid();
 }
+
+// Máquinas que entran: avanzan a medida que la sección sube por la pantalla
+const maquinas = document.querySelectorAll("[data-entra]");
+if (maquinas.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let pendiente = false;
+  const mover = () => {
+    pendiente = false;
+    maquinas.forEach(m => {
+      const t = Math.min(1, Math.max(0, (innerHeight - m.getBoundingClientRect().top) / (innerHeight * .7)));
+      m.style.setProperty("--p", (1 - (1 - t) ** 3).toFixed(3));
+    });
+  };
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  mover();
+}

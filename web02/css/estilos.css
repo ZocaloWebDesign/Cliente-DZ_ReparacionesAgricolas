@@ -311,3 +311,17 @@ h3{font-weight:700;letter-spacing:-.02em}
 h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;letter-spacing:-.045em}
 .dato strong{font:500 var(--fs-5)/1 var(--f-body);letter-spacing:-.045em}
 .pasos li::before{font:500 var(--fs-3)/1 var(--f-body)}
+
+/* Máquinas que entran con el scroll. --p va de 0 (afuera) a 1 (en su lugar); sin JS queda en su lugar */
+.maquina{position:relative;margin-inline:auto;width:100%;max-width:34rem;--dir:1}
+.maquina[data-entra="izq"]{--dir:-1}
+.maquina img{position:relative;z-index:1;width:100%;height:auto;transform:translate3d(calc((1 - var(--p,1)) * var(--dir) * 60vw),0,0);opacity:calc(var(--p,1) * 1.6);will-change:transform}
+/* piso: sombra y línea dorada */
+.maquina::before{content:"";position:absolute;left:4%;right:4%;bottom:-.5rem;height:1.5rem;border-radius:50%;background:radial-gradient(closest-side,rgb(27 27 27 / .28),transparent);opacity:var(--p,1)}
+.maquina::after{content:"";position:absolute;left:0;right:0;bottom:-.75rem;height:3px;background:var(--c-gold);transform:scaleX(var(--p,1));transform-origin:right}
+.maquina[data-entra="izq"]::after{transform-origin:left}
+.entrada{display:grid;gap:var(--s-4);margin-bottom:var(--s-8)}
+.entrada .sec-head{margin:0}
+.maquina--tractor{max-width:30rem}
+@media (min-width:60rem){.entrada{grid-template-columns:1fr 1fr;align-items:center;gap:var(--s-8)}}
+@media (prefers-reduced-motion:reduce){.maquina{--p:1!important}.maquina img{transform:none;opacity:1}}
