@@ -1,19 +1,98 @@
-/* ANIMACIONES — solo opacity y transform, 400–700 ms, respetan reduced-motion.
-   Sin JS el contenido queda visible. */
-.js .rev{opacity:0;transform:translateY(24px);transition:opacity var(--d-3) var(--ease),transform var(--d-3) var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
-.js .rev.in{opacity:1;transform:none}
+/* ANIMACIONES — estados y transiciones. Los movimientos de scroll los maneja animaciones.js (GSAP).
+   Sin JS / sin GSAP: todo el contenido queda visible. prefers-reduced-motion: sin movimiento. */
 
-@keyframes entra{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.entra{animation:entra var(--d-3) var(--ease) both;animation-delay:calc(var(--i,0) * 100ms)}
+/* ---------- Header: fondo que aparece al hacer scroll ---------- */
+.top{background:transparent;transition:background-color .2s ease,backdrop-filter .2s ease}
+.top{transition:background-color .35s ease,backdrop-filter .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
+.top.scrolled{background:rgba(16,16,16,.5);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(255,255,255,.14)}
+.menu a{transition:color .3s ease}
 
-/* Botón flotante de WhatsApp: anillo que late (opacity + transform) */
-.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:var(--bw) solid var(--c-gold);animation:late 2.4s var(--ease) infinite}
-@keyframes late{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+/* ---------- Menú celular: hamburguesa → X ---------- */
+.menu-btn{display:inline-grid;place-content:center;gap:6px;width:var(--tap);height:var(--tap);background:none;border:var(--bw) solid var(--line);border-radius:var(--r-sm);cursor:pointer;color:var(--c-text-light)}
+.menu-btn i{display:block;width:22px;height:2px;background:currentColor;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.top.open .menu-btn i:nth-child(1){transform:translateY(8px) rotate(43deg)}
+.top.open .menu-btn i:nth-child(2){transform:rotate(-44deg)}
+.top.open .menu-btn i:nth-child(3){transform:scaleX(0)}
+@media(min-width:960px){.menu-btn{display:none}}
+@media(max-width:959px){
+  .menu{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;padding:var(--s-2) var(--gutter) var(--s-3);background:var(--c-dark);opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  .top.open .menu{opacity:1;transform:none;pointer-events:auto}
+  .menu a{min-height:3.25rem;font-size:var(--fs-2);border-bottom:var(--bw) solid var(--line);width:100%}
+  .top{position:sticky}
+}
+
+/* ---------- Hero ---------- */
+.hero-cover{position:absolute;inset:0;background:var(--c-dark);z-index:2;pointer-events:none;opacity:0}
+.hero h1 .gigante{display:block;overflow:hidden;padding-block:.1em .04em}
+.hero h1 .gigante .char{display:inline-block;will-change:transform}
+
+/* ---------- Botones: el texto rueda y la flecha cruza ---------- */
+.js .btn::after{display:none}
+.btn-txt{position:relative;display:block;overflow:hidden}
+.btn-txt > span{display:block;transition:transform .45s var(--ease)}
+.btn-txt > span + span{position:absolute;left:0;top:100%;width:100%;white-space:nowrap}
+.btn-flecha{position:relative;display:block;flex:none;width:2rem;height:2rem;overflow:hidden;border-radius:4px;background:var(--c-white);color:var(--c-dark-2)}
+.btn--secondary .btn-flecha{background:var(--fg,var(--c-text-light));color:var(--bg,var(--c-dark))}
+.btn-flecha svg{position:absolute;left:50%;top:50%;width:.8rem;height:.8rem;margin:-.4rem 0 0 -.4rem;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .45s var(--ease)}
+.btn-flecha svg + svg{transform:translate(-220%,220%)}
+.btn{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.btn:hover{transform:none}
+@media(hover:hover){
+  .btn:hover .btn-txt > span{transform:translateY(-100%)}
+  .btn:hover .btn-flecha svg:first-child{transform:translate(220%,-220%)}
+  .btn:hover .btn-flecha svg + svg{transform:none}
+  .btn--secondary:hover{background:var(--fg,var(--c-text-light));color:var(--bg,var(--c-dark))}
+  .btn--secondary:hover .btn-flecha{background:var(--bg,var(--c-dark));color:var(--fg,var(--c-text-light))}
+}
+
+/* ---------- Enlaces y menú ---------- */
+.link{transition:color .3s ease,border-color .3s ease}
+.pie a{transition:color .3s ease}
+
+/* ---------- Tarjetas del proceso: relleno que sube al pasar el mouse ---------- */
+.paso{overflow:hidden;isolation:isolate}
+.paso::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
+.paso svg,.paso h3,.paso p{transition:color .4s ease,stroke .4s ease}
+@media(hover:hover){
+  .paso:hover::before{transform:scaleY(1)}
+  .paso:hover h3{color:var(--bg)}
+  .paso:hover p{color:var(--c-muted-dark)}
+  .paso:hover svg{stroke:var(--bg)}
+}
+
+/* ---------- Servicios: acordeón ---------- */
+.item button{transition:color .5s ease,opacity .3s ease}
+.item .cuerpo{overflow:hidden}
+.visor img{transform-origin:center}
+
+/* ---------- Carrusel de trabajos ---------- */
+.carrusel{overflow-x:auto;padding:0 var(--gutter)}
+.anim .carrusel{overflow:hidden;padding-bottom:0}
+.track{display:flex;gap:var(--s-3);width:max-content;padding-bottom:var(--s-3);will-change:transform}
+.car-ctrl{display:none;gap:var(--s-1)}
+.anim .car-ctrl{display:flex}
+.car-ctrl{justify-self:end;gap:.75rem}
+.car-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);padding:0;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
+.car-btn svg{width:1.5rem;height:1.5rem;transition:transform .3s ease}
+.car-btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.car-btn[data-prev]:hover svg{transform:translateX(-3px)}
+.car-btn[data-next]:hover svg{transform:translateX(3px)}
+.car-btn:focus-visible{outline:3px solid var(--c-gold);outline-offset:3px}
+
+/* ---------- Preguntas frecuentes ---------- */
+.qa-item{border-bottom:var(--bw) solid var(--line)}
+.qa-item:first-child{border-top:var(--bw) solid var(--line)}
+.qa-q{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--s-2);min-height:4rem;padding-block:var(--s-1);cursor:pointer;font-weight:var(--fw-3);font-size:var(--fs-2);transition:color .3s ease}
+.qa-q:focus-visible{outline:3px solid var(--c-gold);outline-offset:3px}
+.qa-q:hover{color:var(--hl)}
+.plus{position:relative;flex:none;width:2.25rem;height:2.25rem;border-radius:var(--r-sm);background:var(--line);transition:background-color .3s ease}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:.9rem;height:2px;margin:-1px 0 0 -.45rem;background:currentColor}
+.plus::after{transform:rotate(90deg)}
+.qa-item.on .plus{background:var(--c-accent);color:#fff}
+.qa-a{overflow:hidden}
+.qa-a p{padding-bottom:var(--s-3);color:var(--mut);max-width:60ch}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .rev{opacity:1;transform:none;transition:none}
-  .entra{animation:none}
-  .wa::before{animation:none;opacity:0}
-  .btn{transition:none}.btn:hover{transform:none}
+  *,*::before,*::after{transition-duration:.01ms!important}
 }

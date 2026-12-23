@@ -1,12 +1,12 @@
-/* BOTONES — un solo sistema: .btn--primary y .btn--secondary.
-   Un principal por pantalla; mismo texto para la misma acción. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--tap);padding:.75rem 1.75rem;border:var(--bw) solid transparent;border-radius:var(--r);font:inherit;font-weight:var(--fw-3);font-size:var(--fs-2);line-height:1.1;text-decoration:none;text-align:center;cursor:pointer;
-  transition:transform var(--d-1) var(--ease)}
+/* BOTONES — un solo sistema: .btn--primary y .btn--secondary */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:var(--tap);padding:.6rem .6rem .6rem 1.5rem;border:var(--bw) solid transparent;border-radius:var(--r-sm);font:inherit;font-weight:var(--fw-3);font-size:var(--fs-1);letter-spacing:.12em;text-transform:uppercase;line-height:1.1;text-decoration:none;cursor:pointer;transition:transform var(--d-1) var(--ease)}
+.btn::after{content:"↗";display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:4px;background:var(--c-white);color:var(--c-dark-2);font-size:1rem;letter-spacing:0}
 .btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
+.btn:active{transform:none}
 .btn--primary{background:var(--c-accent);color:var(--c-on-accent)}
 .btn--primary:hover{background:var(--c-accent-hover)}
-.btn--secondary{background:transparent;color:var(--c-text);border-color:var(--c-gold)}
-.btn--secondary:hover{background:var(--c-gold);color:var(--c-on-gold)}
+.btn--secondary{background:transparent;color:var(--fg,var(--c-text-light));border-color:currentColor}
+.btn--secondary::after{background:var(--fg,var(--c-text-light));color:var(--bg,var(--c-dark))}
+.btn--sm{min-height:44px;padding-left:1rem}
 .btn--block{width:100%}
 @media(min-width:600px){.btn--block{width:auto}}
