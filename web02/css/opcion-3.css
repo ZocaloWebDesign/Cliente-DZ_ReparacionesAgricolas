@@ -50,3 +50,78 @@
 @media (min-width:60rem) and (max-height:45rem){
   .v3 .hero.hero--full{min-height:100svh;padding-bottom:var(--s-3)}
 }
+
+/* Pie oscuro con palabra gigante */
+.foot{background:#1B1B1B;color:var(--c-bg);padding-top:calc(var(--s-12) + var(--s-8));padding-bottom:0}
+.foot h2{color:var(--c-gold)}
+.foot dt,.foot .legal{color:var(--c-soft-dark)}
+.foot .legal{border-color:var(--c-line-dark);margin-bottom:var(--s-8)}
+.foot .logo{color:var(--c-bg)}
+.pie-marca{position:relative;line-height:0}
+.pie-marca svg{display:block;width:100%;height:auto}
+.pie-marca text{font:700 262px/1 "Outfit",var(--f-display);fill:#262626}
+.pie-marca i{position:absolute;bottom:10px;left:14px;width:9px;height:9px;border-radius:50%;background:#E8E4DA}
+.pie-marca i+i{left:auto;right:14px}
+/* Variante roja */
+.foot{background:var(--c-accent);color:#fff}
+.foot h2,.foot dt,.foot .legal,.foot .logo{color:#fff}
+.foot .legal{border-color:rgb(255 255 255 / .3)}
+.pie-marca text{fill:#fff}
+.pie-marca{padding-bottom:5rem}
+@media (min-width:52rem){.pie-marca{padding-bottom:2rem}}
+.pie-marca text{font-size:112px;fill:#fff;fill-opacity:.38}
+.pie-marca text{font-size:96px}
+@media (min-width:52rem){.foot .legal{margin-bottom:0}.pie-marca{padding-bottom:5rem}}
+/* Cómo trabajamos: tarjetas apiladas */
+.pila{list-style:none;margin:0;padding:0}
+.pila li{position:sticky;top:calc(var(--header-h) + 1rem + var(--i) * 1.5rem);display:grid;overflow:hidden;margin-bottom:var(--s-6);border-radius:var(--radius-lg);color:#fff;background:#1B1B1B;box-shadow:0 -10px 30px -12px rgb(0 0 0 / .45)}
+.pila li:nth-child(2){background:#7D1117}
+.pila li:nth-child(3){background:var(--c-accent);margin-bottom:0}
+.pila-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:var(--s-4)}
+.pila-num{font:italic 800 clamp(4rem,9vw,7.5rem)/.9 var(--f-display);color:var(--c-gold)}
+.pila h3{margin:var(--s-2) 0;font-size:var(--fs-4);color:#fff}
+.pila p{margin:0 0 var(--s-3);font-size:var(--fs-3);line-height:1.45}
+.pila-tag{border:1px solid rgb(255 255 255 / .45);border-radius:var(--radius-pill);padding:.25rem .9rem;font-size:var(--fs-1);font-weight:700}
+.pila img{width:100%;height:11rem;object-fit:cover;order:-1}
+@media (min-width:52rem){
+  .pila li{grid-template-columns:1fr 1fr;height:25rem}
+  .pila img{height:25rem;order:0}
+  .pila-txt{padding:var(--s-6)}
+}
+.pila::after{content:"";display:block;height:18vh}
+@media (min-width:52rem){
+  .pila li,.pila img{height:27rem}
+  .pila-txt{padding:var(--s-4) var(--s-6);min-height:0}
+  .pila-num{font-size:5.5rem}
+  .pila p{font-size:var(--fs-2)}
+}
+/* Tarjetas sin foto, números blancos */
+.pila-num{color:#fff}
+.pila li{grid-template-columns:1fr;min-height:15rem}
+@media (min-width:52rem){.pila li{grid-template-columns:1fr;height:19rem}}
+/* Color por secciones: trigo, bordó y dorado de la paleta DZ */
+:root{--c-trigo:#EBDDB8;--c-bordo:#7D1117}
+::selection{background:var(--c-gold);color:var(--c-ink)}
+#servicios{background:#FFCE45}
+/* La máquina entra rodando desde afuera: sin esto ensancha la página en celular */
+#embolsadoras{overflow:clip}
+/* Preguntas centradas sobre blanco, pegadas al llamado final */
+#preguntas{background:#fff;text-align:center;padding-bottom:var(--s-4)}
+#preguntas .wrap>*,#preguntas .faq{margin-inline:auto}
+#preguntas summary{justify-content:center}
+#preguntas details p{margin-inline:auto}
+.cierre{background:linear-gradient(#fff calc(100% - var(--s-12)),transparent 0)}
+#preguntas .sec-head,#preguntas .sec-head *{margin-inline:auto}
+/* Servicios: texto blanco sobre el dorado. Nosotros en blanco. */
+#servicios .sec-head,#servicios .sec-head *{color:var(--c-accent)}
+#nosotros{background:#fff}
+/* Barra transparente al bajar: solo quedan los recuadros blancos */
+body.home .top.solid{background:transparent;border-color:transparent;backdrop-filter:none}
+body.home .top.solid .logo,body.home .top.solid .burger{background:#fff;border-radius:var(--radius-pill);box-shadow:var(--shadow-md)}
+body.home .top.solid .logo{margin-right:auto;padding-inline:var(--s-2)}
+body.home .top.solid .burger{color:var(--c-ink)}
+body.home .top .menu ul a:hover,body.home .top .menu ul a:focus-visible{background:var(--c-accent);color:#fff;text-decoration:none}
+body.home .top .wrap .btn--secondary:hover{background:var(--c-gold);border-color:var(--c-gold);color:var(--c-ink)}
+body.home .top .burger{flex:none}
+/* Portada: el texto (y el logo, para que sigan alineados) pegado a la izquierda */
+body.home .hero--full .wrap,body.home .top:not(.solid) .wrap{max-width:none;width:100%;padding-inline:clamp(1rem,1.8vw,2rem)}
