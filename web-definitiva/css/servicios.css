@@ -1,0 +1,4 @@
+/* SERVICIOS — fondo crema del sitio y título como el de las otras secciones */
+.sec#servicios{background:var(--c-bg)}
+#servicios .sec-head h2{color:var(--c-ink)}
+#servicios .sec-head h2 em{color:var(--c-resalte)}

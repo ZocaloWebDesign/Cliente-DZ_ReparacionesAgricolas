@@ -1,0 +1,43 @@
+/* ENCABEZADO — como en web01: transparente sobre la portada, menú de texto y botón "Cotizar" */
+.cab{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:transform .35s var(--ease)}
+.cab .wrap{display:flex;align-items:center;gap:var(--s-4);min-height:5.5rem}
+/* pasada la portada se esconde; vuelve al volver a la portada, o si se navega con teclado */
+.cab.oculto:not(:has(:focus-visible)){transform:translateY(-100%)}
+/* en el inicio, alineado con el texto de la portada */
+.home .cab .wrap{width:100%;max-width:none;padding-inline:clamp(1rem,1.8vw,2rem)}
+html:has(body.home){scroll-padding-top:0}
+
+.cab-menu{display:flex;gap:2.5rem;font:600 .8125rem/1.5 var(--f-display)}
+.cab-menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(var(--c-gold),var(--c-gold)) left calc(100% - .5rem)/0 2px no-repeat;transition:background-size .3s var(--ease)}
+.cab-menu a:hover,.cab-menu a:focus-visible{background-size:100% 2px}
+.cab-menu a[aria-current]{color:#E5C16C}
+.cotizar{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-inline:1.4rem;border:1px solid rgb(255 255 255 / .55);border-radius:var(--radius-pill);font:600 .8125rem/1.2 var(--f-display);text-decoration:none;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.cotizar:hover{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on-accent)}
+.cab :focus-visible{outline-color:var(--c-gold)}
+
+/* Celular: hamburguesa → X, y el panel oscuro baja */
+.cab-btn{display:none;place-content:center;gap:6px;flex:none;width:48px;height:48px;padding:0;border:2px solid rgb(255 255 255 / .3);border-radius:6px;background:none;color:inherit;cursor:pointer}
+.cab-btn i{display:block;width:22px;height:2px;background:currentColor;transition:transform .45s var(--ease)}
+.cab-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.cab-btn[aria-expanded="true"] i:nth-child(2){transform:scaleX(0)}
+.cab-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:59.99rem){
+  .cab .wrap{gap:var(--s-2)}
+  .js .cab-btn{display:grid}
+  .js .cab::before{content:"";position:absolute;inset:0;z-index:-1;background:#101010;opacity:0;transition:opacity .35s var(--ease)}
+  .js .cab:has(.open)::before{opacity:1}
+  .js .cab:has(.open){color:#fff}
+  .js .cab-menu{flex-direction:column;gap:0;position:absolute;inset:100% 0 auto;padding:var(--s-1) 1.25rem var(--s-3);background:#101010;color:#fff;font-size:1rem;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+  .js .cab-menu.open{opacity:1;visibility:visible;transform:none}
+  .js .cab-menu a{width:100%;min-height:3.25rem;border-bottom:1px solid rgb(255 255 255 / .18)}
+}
+
+/* Página interior: no tiene foto detrás, así que va sobre crema con texto oscuro y queda fijo */
+body:not(.home) .cab{background:color-mix(in srgb,var(--c-bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--c-line);color:var(--c-ink)}
+body:not(.home) .cab .wrap{min-height:var(--header-h)}
+body:not(.home) .cab :is(.cotizar,.cab-btn){border-color:rgb(27 27 27 / .45)}
+body:not(.home) .cab .cotizar:hover{border-color:var(--c-accent)}
+@media (max-width:59.99rem){.js body:not(.home) .cab:has(.open) :is(.cotizar,.cab-btn){border-color:rgb(255 255 255 / .4)}}
+
+/* Inicio: sombra detrás del menú para que se lea sobre el cielo de la foto */
+@media (min-width:60rem){.home .cab::before{content:"";position:absolute;inset:0 0 -3rem;z-index:-1;pointer-events:none;background:linear-gradient(rgb(16 16 16 / .72),rgb(16 16 16 / .5) 45%,transparent)}.home .cab.oculto::before{opacity:0}}

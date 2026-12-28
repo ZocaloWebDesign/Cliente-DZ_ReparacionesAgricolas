@@ -21,9 +21,18 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@700&family=Montserrat:ital,wght@1,400;1,800&display=swap">
-<link rel="stylesheet" href="css/estilos.css">
-<link rel="stylesheet" href="css/opcion-3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,400;1,800&display=swap">
+<link rel="stylesheet" href="css/estilos.css?v=30">
+<link rel="stylesheet" href="css/opcion-3.css?v=30">
+<link rel="stylesheet" href="css/botones.css?v=30">
+<link rel="stylesheet" href="css/header.css?v=30">
+<link rel="stylesheet" href="css/trabajos.css?v=30">
+<link rel="stylesheet" href="css/datos.css?v=30">
+<link rel="stylesheet" href="css/servicios.css?v=30">
+<link rel="stylesheet" href="css/pasos.css?v=30">
+<link rel="stylesheet" href="css/diego.css?v=30">
+<link rel="stylesheet" href="css/titulos.css?v=30">
+<link rel="stylesheet" href="css/movimiento.css?v=30">
 <!-- Al completar los datos, sumar al JSON-LD: telephone, address, openingHours, image y sameAs -->
 <script type="application/ld+json">
 {
@@ -50,29 +59,25 @@
 <body class="home v3" data-msg="Hola, quiero mi presupuesto.">
 <a class="skip" href="#contenido">Ir al contenido</a>
 
-<header class="top">
+<header class="cab">
   <div class="wrap">
     <a class="logo" href="#contenido" aria-label="DZ Reparaciones Agrícolas, inicio"><b>DZ</b><small>Reparaciones<br>agrícolas</small></a>
     <nav aria-label="Principal">
-      <div class="menu" id="menu">
-        <ul>
-          <li><a href="#embolsadoras">Embolsadoras</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#trabajos">Trabajos</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
+      <ul class="cab-menu" id="menu">
+        <li><a href="#contenido" aria-current="page">Inicio</a></li>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
     </nav>
-    <a class="btn btn--secondary" href="#contacto" data-wa>Quiero mi presupuesto</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="cotizar" href="#contacto" data-wa>Cotizar</a>
+    <button class="cab-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <main id="contenido">
 
 <section class="hero hero--full band" aria-labelledby="t-hero">
-  <figure class="hero-media"><picture><source media="(max-width: 39.99rem)" srcset="img/hero-celu.webp?v=2" width="720" height="756"><img src="img/hero.webp?v=2" width="2000" height="1125" alt="Mecánico reparando una embolsadora amarilla en el campo al atardecer, con un molino, vacas y un tractor detrás" fetchpriority="high"></picture></figure>
+  <figure class="hero-media"><picture><source media="(max-width: 39.99rem)" srcset="img/hero-celu.webp?v=4" width="720" height="756"><img src="img/hero.webp?v=4" width="2000" height="1125" alt="Mecánico reparando una embolsadora amarilla y roja en el campo al atardecer, con un molino, vacas y un tractor detrás" fetchpriority="high"></picture></figure>
   <div class="wrap">
     <h1 id="t-hero">Si es del campo,<br><em>lo arreglamos.</em></h1>
     <p class="lead">Reparación de maquinaria agrícola en San Francisco, Córdoba. Embolsadoras, extractoras, sembradoras, tolvas y todo lo que se te rompe en campaña.</p>
@@ -80,7 +85,6 @@
       <a class="btn btn--primary" href="#contacto" data-wa>Quiero mi presupuesto</a>
       <a class="btn btn--secondary" href="#trabajos">Ver trabajos</a>
     </div>
-    <p class="note">Mandanos una foto o un audio por WhatsApp con la falla.</p>
   </div>
 </section>
 
@@ -162,68 +166,80 @@
 </section>
 
 <section class="sec band" id="trabajos" aria-labelledby="t-trab">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <p class="eyebrow">Trabajos</p>
-      <h2 id="t-trab">Máquinas que <em>volvieron a trabajar</em></h2>
+  <div class="wrap tr-cab rev">
+    <div>
+      <h2 id="t-trab">Trabajos <span class="hl">reales</span>, hechos en taller y a campo</h2>
+      <p class="lead">Soldadura, reparación y fabricación, en el taller de San Francisco o directamente en tu campo.</p>
     </div>
-    <div class="casos">
-      <article class="caso rev" style="--i:0">
-        <!-- FOTO REAL: reemplazar este figure por
-     <figure class="foto"><img src="img/caso-1.webp" width="800" height="600" alt="Caso 1: máquina reparada, antes y después" loading="lazy"></figure> -->
-<figure class="foto foto--falta"><span>FOTO REAL PENDIENTE<br>Caso 1: máquina reparada, antes y después<br>img/caso-1.webp · 800×600</span></figure>
-        <div class="body">
-          <h3>Caso 1</h3>
-          <dl>
-            <dt>Máquina</dt><dd><span class="pend">[MARCA Y MODELO]</span></dd>
-            <dt>Problema</dt><dd><span class="pend">[QUÉ LE PASABA]</span></dd>
-            <dt>Qué hicimos</dt><dd><span class="pend">[TRABAJO REALIZADO]</span></dd>
-            <dt>Resultado</dt><dd><span class="pend">[CÓMO QUEDÓ]</span></dd>
-          </dl>
-        </div>
-      </article>
-      <article class="caso rev" style="--i:1">
-        <!-- FOTO REAL: reemplazar este figure por
-     <figure class="foto"><img src="img/caso-2.webp" width="800" height="600" alt="Caso 2: máquina reparada, antes y después" loading="lazy"></figure> -->
-<figure class="foto foto--falta"><span>FOTO REAL PENDIENTE<br>Caso 2: máquina reparada, antes y después<br>img/caso-2.webp · 800×600</span></figure>
-        <div class="body">
-          <h3>Caso 2</h3>
-          <dl>
-            <dt>Máquina</dt><dd><span class="pend">[MARCA Y MODELO]</span></dd>
-            <dt>Problema</dt><dd><span class="pend">[QUÉ LE PASABA]</span></dd>
-            <dt>Qué hicimos</dt><dd><span class="pend">[TRABAJO REALIZADO]</span></dd>
-            <dt>Resultado</dt><dd><span class="pend">[CÓMO QUEDÓ]</span></dd>
-          </dl>
-        </div>
-      </article>
-      <article class="caso rev" style="--i:2">
-        <!-- FOTO REAL: reemplazar este figure por
-     <figure class="foto"><img src="img/caso-3.webp" width="800" height="600" alt="Caso 3: máquina reparada, antes y después" loading="lazy"></figure> -->
-<figure class="foto foto--falta"><span>FOTO REAL PENDIENTE<br>Caso 3: máquina reparada, antes y después<br>img/caso-3.webp · 800×600</span></figure>
-        <div class="body">
-          <h3>Caso 3</h3>
-          <dl>
-            <dt>Máquina</dt><dd><span class="pend">[MARCA Y MODELO]</span></dd>
-            <dt>Problema</dt><dd><span class="pend">[QUÉ LE PASABA]</span></dd>
-            <dt>Qué hicimos</dt><dd><span class="pend">[TRABAJO REALIZADO]</span></dd>
-            <dt>Resultado</dt><dd><span class="pend">[CÓMO QUEDÓ]</span></dd>
-          </dl>
-        </div>
-      </article>
+    <div class="car-ctrl">
+      <button class="car-btn" type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+      <button class="car-btn" type="button" data-next aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
     </div>
+  </div>
+  <!-- FOTOS DE REFERENCIA (Unsplash), NO son trabajos de DZ: reemplazar antes de publicar por fotos reales con el mismo nombre en img/trabajos/ -->
+  <ul class="tr-pista" id="trPista">
+    <li class="tr-card rev" style="--i:0">
+      <a href="#contacto" data-wa data-msg="Hola, vi sus trabajos de soldadura y armado y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajos/trabajo-1.webp" width="1200" height="900" alt="" loading="lazy" draggable="false">
+        <div class="tr-txt"><h3>Soldadura y armado</h3><p class="tr-desc">Reparamos piezas rotas o vencidas para que la máquina vuelva a trabajar.</p><span class="tr-mas">Quiero algo así</span></div>
+      </a>
+    </li>
+    <li class="tr-card rev" style="--i:1">
+      <a href="#contacto" data-wa data-msg="Hola, vi sus trabajos de corte y ajuste de piezas y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajos/trabajo-2.webp" width="1200" height="900" alt="" loading="lazy" draggable="false">
+        <div class="tr-txt"><h3>Corte y ajuste</h3><p class="tr-desc">Preparamos cada pieza en el taller antes de montarla.</p><span class="tr-mas">Quiero algo así</span></div>
+      </a>
+    </li>
+    <li class="tr-card rev" style="--i:2">
+      <a href="#contacto" data-wa data-msg="Hola, vi sus trabajos de soldadura en el lugar y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajos/trabajo-3.webp" width="1200" height="900" alt="" loading="lazy" draggable="false">
+        <div class="tr-txt"><h3>Soldadura en el lugar</h3><p class="tr-desc">Vamos hasta donde está la máquina, sin que tengas que moverla.</p><span class="tr-mas">Quiero algo así</span></div>
+      </a>
+    </li>
+    <li class="tr-card rev" style="--i:2">
+      <a href="#contacto" data-wa data-msg="Hola, vi sus trabajos en tractores y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajos/trabajo-4.webp" width="1200" height="900" alt="" loading="lazy" draggable="false">
+        <div class="tr-txt"><h3>Tractores</h3><p class="tr-desc">Reparación en el taller, lista para la próxima campaña.</p><span class="tr-mas">Quiero algo así</span></div>
+      </a>
+    </li>
+    <li class="tr-card rev" style="--i:2">
+      <a href="#contacto" data-wa data-msg="Hola, vi sus trabajos a campo y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajos/trabajo-5.webp" width="1200" height="900" alt="" loading="lazy" draggable="false">
+        <div class="tr-txt"><h3>Trabajos a campo</h3><p class="tr-desc">Resolvemos la rotura en el lote para que no pierdas días.</p><span class="tr-mas">Quiero algo así</span></div>
+      </a>
+    </li>
+    <li class="tr-card rev" style="--i:2">
+      <a href="#contacto" data-wa data-msg="Hola, vi sus trabajos en implementos y quiero mi presupuesto." draggable="false">
+        <img src="img/trabajos/trabajo-6.webp" width="1200" height="900" alt="" loading="lazy" draggable="false">
+        <div class="tr-txt"><h3>Implementos</h3><p class="tr-desc">Reparación y fabricación a medida para tu tractor.</p><span class="tr-mas">Quiero algo así</span></div>
+      </a>
+    </li>
+  </ul>
+  <div class="tr-puntos" id="trPuntos"></div>
+  <div class="wrap tr-consulta">
+    <p>¿No encontrás el trabajo que necesitás?</p>
+    <a class="btn btn--primary" href="#contacto" data-wa data-msg="Hola, no encontré en la web el trabajo que necesito y quiero consultar.">Consultar</a>
   </div>
 </section>
 
 <section class="sec" id="nosotros" aria-labelledby="t-nos">
-  <div class="wrap split">
-    <div class="rev">
-      <figure class="foto"><img src="img/diego.jpg" width="1600" height="1194" alt="Diego Zulberti frente a su taller, con el cartel de DZ Reparaciones Agrícolas" loading="lazy"></figure>
+  <div class="wrap">
+    <div class="sec-head rev">
+      <h2 id="t-nos"><span class="renglon">Hablás directo con</span> <span class="renglon hl">Diego Zulberti</span></h2>
     </div>
-    <div class="rev" style="--i:1">
-      <h2 id="t-nos">Hablás directo <em>con Diego Zulberti</em></h2>
-      <p>DZ es el taller de Diego Zulberti. Quien te atiende es quien revisa tu máquina.</p>
-      <p><span class="pend">[HISTORIA BREVE: cómo empezó, hace cuánto y con qué máquinas]</span></p>
-      <p class="aviso">Arreglamos casi todo lo del campo. Lo único que no tomamos son cosechadoras.</p>
+    <!-- dos tarjetas que entran girando desde los costados y quedan lado a lado -->
+    <div class="duo">
+      <div class="duo-card duo-info">
+        <p>Quien te atiende es quien conoce tu máquina y hace el trabajo. <span class="pend">[HISTORIA BREVE: cómo empezó, hace cuánto y con qué máquinas]</span></p>
+        <ul class="checks">
+          <li>Taller y trabajos a campo</li>
+          <li>Especialistas en maquinaria e implementos agrícolas</li>
+          <li>Palas frontales con planos de ingeniería</li>
+          <li>Atención directa, sin intermediarios</li>
+        </ul>
+        <a class="btn btn--primary" href="#contacto" data-wa data-msg="Hola Diego, quiero consultarte por una reparación.">Escribile a Diego</a>
+      </div>
+      <div class="duo-card duo-foto"><img src="img/diego.jpg" width="1600" height="1194" alt="Diego Zulberti frente a su taller, con el cartel de DZ Reparaciones Agrícolas" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -288,6 +304,6 @@
 </footer>
 
 <a class="btn btn--primary wa-float" href="#contacto" data-wa aria-label="Quiero mi presupuesto por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.200.7.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg></a>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=30" defer></script>
 </body>
 </html>

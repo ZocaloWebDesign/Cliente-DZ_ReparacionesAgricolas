@@ -34,7 +34,7 @@
   --shadow-sm:0 1px 2px rgb(27 27 27 / .10);
   --shadow-md:0 8px 24px -8px rgb(27 27 27 / .22);
   --shadow-lg:0 24px 56px -16px rgb(27 27 27 / .32);
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -261,7 +261,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .wa-float svg{width:30px;height:30px;fill:currentColor}
 
 /* Animación: solo opacity y transform */
-.js .rev{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rev{opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0) * 60ms)}
 .js .rev.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -341,7 +341,7 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 #datos .dato strong{color:var(--c-accent)}
 #datos :focus-visible{outline-color:var(--c-accent)}
 .wa-float{box-shadow:0 0 0 2px var(--c-surface),var(--shadow-md)}
-#datos .dato.in{transition:opacity .6s var(--ease) calc(var(--i,0) * 70ms),transform .3s var(--ease),box-shadow .3s var(--ease)}
+#datos .dato.in{transition:opacity .5s var(--ease) calc(var(--i,0) * 60ms),transform .3s var(--ease),box-shadow .3s var(--ease)}
 @media (hover:hover){#datos .dato:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 32px 60px -18px rgb(27 27 27 / .55)}}
 
 /* Fondo crema: tarjetas blancas */
@@ -368,7 +368,7 @@ h1 em,h2 em{font-family:var(--f-display);font-style:italic;font-weight:400;lette
 #servicios .serv .eyebrow{color:var(--c-gold);margin-bottom:var(--s-1)}
 #servicios .serv .link{color:#fff;text-decoration-color:var(--c-gold)}
 #servicios .serv :focus-visible{outline-color:var(--c-gold)}
-.serv-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .6s var(--ease)}
+.serv-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .5s var(--ease)}
 #servicios .serv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(18 16 12 / .92),rgb(18 16 12 / .74) 36%,rgb(18 16 12 / .2) 62%,transparent 80%)}
 @media (hover:hover){#servicios .serv:hover .serv-foto{transform:scale(1.05)}}
 @media (min-width:64rem){#servicios .serv{min-height:19rem}#servicios .serv--wide{min-height:20rem}}

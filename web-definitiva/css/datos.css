@@ -1,0 +1,9 @@
+/* LO QUE ESTÁ EN JUEGO — las tarjetas suben de abajo hacia arriba, primero la izquierda y después las otras.
+   La clase .in la pone js/main.js al llegar. --i (en el HTML) es el orden */
+@media (prefers-reduced-motion:no-preference){
+  .js #datos .dato:not(.in){opacity:0;transform:translateY(110px);transition:none}
+  /* "backwards": al terminar suelta la tarjeta y el efecto del mouse sigue funcionando */
+  .js #datos .dato.in{animation:dato-sube .5s var(--ease) calc(var(--i,0) * 60ms) backwards}
+  @media (max-width:51.99rem){.js #datos .dato.in{animation-delay:0s}}
+}
+@keyframes dato-sube{from{opacity:0;transform:translateY(110px)}}

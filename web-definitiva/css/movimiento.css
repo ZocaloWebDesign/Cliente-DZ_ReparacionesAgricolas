@@ -1,0 +1,17 @@
+/* MOVIMIENTO — reglas comunes a las dos páginas. Va último.
+   1 Curva: --ease (en estilos.css), nunca lineal.   2 Escalonado: --i * 60ms (.rev en estilos.css).
+   3 Anticipación: el botón se hunde al apretar.     4 Arrastre: el contenido se acomoda después que su panel.
+   Duraciones entre 200 y 500ms. Todo vive dentro de "no-preference": con movimiento reducido no hay nada de esto. */
+@media (prefers-reduced-motion:no-preference){
+  :is(.btn,.cotizar,.cab-btn,.car-btn){transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s var(--ease),transform .3s var(--ease),scale .2s var(--ease)}
+  /* se hunde en 80ms y vuelve en 200ms */
+  :is(.btn,.cotizar,.cab-btn,.car-btn).pulsado{scale:.96;transition-duration:.3s,.3s,.3s,.3s,.3s,.08s}
+
+  /* el contenido viene 8px atrasado y termina de llegar cuando el panel ya frenó */
+  .cierre .panel.in > *{animation:asienta .2s var(--ease) .5s backwards}
+  .js #datos .dato.in > *{animation:asienta .2s var(--ease) calc(var(--i,0) * 60ms + .5s) backwards}
+  @media (max-width:51.99rem){.js #datos .dato.in > *{animation-delay:.5s}}
+  /* el menú del celular baja, así que su contenido viene atrasado hacia arriba */
+  @media (max-width:59.99rem){.js .cab-menu.open li{--lag:-8px;animation:asienta .2s var(--ease) calc(.35s + var(--i,0) * 60ms) backwards}}
+}
+@keyframes asienta{from{translate:0 var(--lag,8px)}}

@@ -1,0 +1,22 @@
+/* DIEGO — dos tarjetas como en web01, más chicas */
+/* título de web01; fondo claro: tractor en reparación en un taller, con un velo crema */
+.sec#nosotros{overflow:clip;border-top:0;background:linear-gradient(rgb(244 239 228 / .68),rgb(244 239 228 / .68)),var(--c-bg) url(../img/fondo-diego.webp?v=2) center/cover no-repeat}
+#nosotros + .sec{border-top:0}
+#nosotros .sec-head{max-width:62rem;margin:0 auto clamp(2rem,3.5vw,3rem)}
+#nosotros .sec-head h2{margin:0;}
+#nosotros .renglon{display:block}
+.duo{position:relative;display:grid;gap:var(--s-2);max-width:62rem;margin-inline:auto}
+/* cada tarjeta recorre un arco: --p va de 0 (torcida, al costado) a 1 (en su lugar). Sin JS queda en su lugar */
+.duo-card{--dir:-1;--ang:14deg;border-radius:var(--radius-lg);overflow:hidden;transform-origin:50% 220%;transform:translateY(calc((1 - var(--p,1)) * 120px)) rotate(calc((1 - var(--p,1)) * var(--dir) * var(--ang)));will-change:transform}
+.duo-foto{--dir:1;position:relative;min-height:20rem}
+.duo-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.duo-info{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s-3);padding:clamp(1.5rem,3vw,2.25rem);background:#1C1C1C;color:#fff}
+.duo-info p{margin:0}
+.duo-info .checks{align-self:stretch}
+.duo-info .checks li{padding:.6rem 0 .6rem 1.6rem;border-color:rgb(255 255 255 / .18);font-size:var(--fs-1);font-weight:var(--fw-2)}
+.duo-info .checks li:first-child{border-top:1px solid rgb(255 255 255 / .18)}
+.duo-info .checks li::before{left:0;top:1.05rem;width:.65rem;height:.65rem;border:0;border-radius:50%;background:var(--c-gold);transform:none}
+.duo-info .btn{font-size:.875rem;padding-left:1.5rem}
+.duo-info :focus-visible{outline-color:var(--c-gold)}
+@media (min-width:56.25rem){.duo{grid-template-columns:1fr 1fr}.duo-card{--ang:32deg;min-height:25rem}}
+@media (prefers-reduced-motion:reduce){.duo-card{transform:none}}
