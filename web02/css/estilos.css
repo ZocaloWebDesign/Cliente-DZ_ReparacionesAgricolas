@@ -252,6 +252,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .foot dt{font-size:var(--fs-1);color:var(--c-soft-dark);margin-top:var(--s-1)}
 .legal{border-top:1px solid var(--c-line-dark);margin-top:var(--s-6);padding-top:var(--s-3);font-size:var(--fs-1);color:var(--c-soft-dark)}
 .giant{position:absolute;z-index:-1;left:50%;bottom:-.18em;transform:translateX(-50%);font:italic var(--fw-3) var(--fs-giant)/1 var(--f-display);letter-spacing:-.08em;color:var(--c-bg);opacity:.06;pointer-events:none;user-select:none}
+.foot .logo{margin:0 0 var(--s-2)}
+.foot .logo small{display:block}
 @media (min-width:52rem){.foot .cols{grid-template-columns:1.4fr 1fr 1fr}}
 
 /* WhatsApp flotante */

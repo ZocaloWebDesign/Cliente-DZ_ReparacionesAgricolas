@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Montserrat:ital,wght@1,400;1,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@700&family=Montserrat:ital,wght@1,400;1,800&display=swap">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/opcion-3.css">
 <!-- Al completar los datos, sumar al JSON-LD: telephone, address, openingHours, image y sameAs -->
@@ -72,7 +72,7 @@
 <main id="contenido">
 
 <section class="hero hero--full band" aria-labelledby="t-hero">
-  <figure class="hero-media"><picture><source media="(max-width: 39.99rem)" srcset="img/hero-celu.webp" width="720" height="756"><img src="img/hero.webp" width="2000" height="1125" alt="Mecánico reparando una embolsadora en un camino rural, con un tractor, un molino y vacas detrás" fetchpriority="high"></picture></figure>
+  <figure class="hero-media"><picture><source media="(max-width: 39.99rem)" srcset="img/hero-celu.webp?v=2" width="720" height="756"><img src="img/hero.webp?v=2" width="2000" height="1125" alt="Mecánico reparando una embolsadora amarilla en el campo al atardecer, con un molino, vacas y un tractor detrás" fetchpriority="high"></picture></figure>
   <div class="wrap">
     <h1 id="t-hero">Si es del campo,<br><em>lo arreglamos.</em></h1>
     <p class="lead">Reparación de maquinaria agrícola en San Francisco, Córdoba. Embolsadoras, extractoras, sembradoras, tolvas y todo lo que se te rompe en campaña.</p>
@@ -128,7 +128,6 @@
     <div class="sec-head rev">
       <p class="eyebrow">Servicios</p>
       <h2 id="t-serv">Todo lo del campo, <em>en un mismo taller</em></h2>
-      <p class="lead"><span class="pend">[CONFIRMAR LISTA CON DIEGO]</span></p>
     </div>
     <ul class="servs">
       <li class="serv serv--top rev"><img class="serv-foto" src="img/servicios/embolsadoras.webp" width="1200" height="992" alt="" loading="lazy"><p class="eyebrow">Especialidad</p><h3>Embolsadoras</h3><p>Túnel, sinfín, rotor, frenos, hidráulica, chasis y revisión antes de la campaña.</p><a class="link" href="reparacion-de-embolsadoras.html">Reparación de embolsadoras</a></li>
@@ -148,10 +147,16 @@
       <p class="eyebrow">Cómo trabajamos</p>
       <h2 id="t-como">Tres pasos, <em>sin vueltas</em></h2>
     </div>
-    <ol class="pasos">
-      <li class="rev"><h3>Nos contás qué pasa</h3><p>Por WhatsApp, con una foto o un audio de la falla.</p></li>
-      <li class="rev" style="--i:1"><h3>Diagnóstico y presupuesto</h3><p>Sabés qué tiene, cuánto sale y cuándo vuelve, antes de tocar nada.</p></li>
-      <li class="rev" style="--i:2"><h3>Reparamos, probamos y entregamos</h3><p>La máquina se prueba antes de volver al lote.</p></li>
+    <ol class="pila">
+      <li style="--i:0">
+        <div class="pila-txt"><span class="pila-num" aria-hidden="true">01</span><h3>Nos contás qué pasa</h3><p>Por WhatsApp, con una foto o un audio de la falla.</p><span class="pila-tag">Por WhatsApp</span></div>
+      </li>
+      <li style="--i:1">
+        <div class="pila-txt"><span class="pila-num" aria-hidden="true">02</span><h3>Diagnóstico y presupuesto</h3><p>Sabés qué tiene, cuánto sale y cuándo vuelve, antes de tocar nada.</p><span class="pila-tag">Antes de tocar nada</span></div>
+      </li>
+      <li style="--i:2">
+        <div class="pila-txt"><span class="pila-num" aria-hidden="true">03</span><h3>Reparamos, probamos y entregamos</h3><p>La máquina se prueba antes de volver al lote.</p><span class="pila-tag">Lista para el lote</span></div>
+      </li>
     </ol>
   </div>
 </section>
@@ -212,12 +217,9 @@
 <section class="sec" id="nosotros" aria-labelledby="t-nos">
   <div class="wrap split">
     <div class="rev">
-      <!-- FOTO REAL: reemplazar este figure por
-     <figure class="foto"><img src="img/diego.webp" width="1200" height="900" alt="Diego Zulberti en su taller" loading="lazy"></figure> -->
-<figure class="foto foto--falta"><span>FOTO REAL PENDIENTE<br>Diego Zulberti en su taller<br>img/diego.webp · 1200×900</span></figure>
+      <figure class="foto"><img src="img/diego.jpg" width="1600" height="1194" alt="Diego Zulberti frente a su taller, con el cartel de DZ Reparaciones Agrícolas" loading="lazy"></figure>
     </div>
     <div class="rev" style="--i:1">
-      <p class="eyebrow">Nosotros</p>
       <h2 id="t-nos">Hablás directo <em>con Diego Zulberti</em></h2>
       <p>DZ es el taller de Diego Zulberti. Quien te atiende es quien revisa tu máquina.</p>
       <p><span class="pend">[HISTORIA BREVE: cómo empezó, hace cuánto y con qué máquinas]</span></p>
@@ -259,7 +261,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <h2>DZ Reparaciones Agrícolas</h2>
+        <p class="logo"><b>DZ</b><small>Reparaciones<br>agrícolas</small></p>
         <p>Reparación de embolsadoras y maquinaria agrícola en San Francisco, Córdoba.</p>
         <p>Taller de Diego Zulberti.</p>
       </div>
@@ -279,7 +281,10 @@
     </div>
     <p class="legal">Razón social: <span class="pend">[RAZÓN SOCIAL]</span> · CUIT: <span class="pend">[CUIT]</span> · Sitio por Zócalo</p>
   </div>
-  <span class="giant" aria-hidden="true">DZ</span>
+  <div class="pie-marca" aria-hidden="true">
+    <svg viewBox="0 0 1200 130"><text x="30" y="96" textLength="1140" lengthAdjust="spacingAndGlyphs">REPARACIONES AGRÍCOLAS</text></svg>
+    <i></i><i></i>
+  </div>
 </footer>
 
 <a class="btn btn--primary wa-float" href="#contacto" data-wa aria-label="Quiero mi presupuesto por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.200.7.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg></a>
