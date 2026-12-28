@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;font-style:italic;src:url(fonts/montserrat-latin-800-italic.woff2)}
+@font-face{font-family:R;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2)}
+@font-face{font-family:R;font-weight:800;src:url(fonts/manrope-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:R;font-weight:500}
+.esc{position:absolute;inset:0;overflow:hidden}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{font-family:M;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px}
+h1 em{display:block;font-style:italic}
+p{font-size:40px;line-height:1.35;margin-top:28px}
+.logo{position:absolute;top:64px;left:80px;font:italic 800 76px/1 M;color:#B5171F;display:flex;align-items:center;gap:18px}
+.logo small{font:800 22px/1.2 M;text-transform:uppercase;letter-spacing:2px;color:#1B1B1B}
+.tag{display:inline-block;font-size:28px;font-weight:800;padding:12px 28px;border-radius:999px;margin-bottom:28px}
+.txt{position:absolute;left:80px;right:80px;bottom:110px}
+.btn{font-size:38px;font-weight:800;padding:30px 52px;margin-top:52px;border-radius:999px;background:#B5171F;color:#fff}
+.tel{font:800 56px M;margin-top:36px}
+.fin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
+.fin .logo{position:static;font-size:170px;margin-bottom:70px;gap:30px}
+.fin .logo small{font-size:44px;text-align:left}
+
+/* web02: foto a pantalla completa (portada) */
+.full{background:#1F2415;color:#fff}
+.full .foto{object-position:73% 50%}
+.velo{position:absolute;inset:0;background:linear-gradient(#1F241573,#1F241500 20%,#1F241500 45%,#1F2415d9 66%,#1F2415 100%)}
+.full h1{font-weight:600;font-size:92px}.full h1 em{font-weight:800}
+.full .logo{color:#fff}.full .logo small{color:#fff}
+/* web02: crema, rojo y dorado */
+.crema{background:#F4EFE4;color:#1B1B1B}
+.crema h1 em{color:#B5171F}
+.maq{position:absolute;left:120px;top:190px;width:840px;height:640px;object-fit:contain;mix-blend-mode:multiply}
+.tag{background:#B5171F;color:#fff}
+.lista{list-style:none;position:absolute;left:80px;right:80px;top:560px}
+.lista li{background:#fff;border-radius:24px;padding:30px 36px;margin-bottom:20px;font-size:40px;font-weight:800;box-shadow:0 8px 24px -8px #1b1b1b38;display:flex;gap:30px}
+.lista b{color:#B5171F;font-family:M;font-style:italic}
+.tit{position:absolute;left:80px;right:80px;top:230px}
+/* web02: sección Servicios (amarillo con tarjetas) */
+.oro{background:#FFCE45;color:#1B1B1B}
+.oro h1{color:#B5171F;font-size:84px}
+.card{position:absolute;left:80px;right:80px;top:200px;bottom:90px;background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px -20px #1b1b1b66}
+.card .ph{height:650px;overflow:hidden;position:relative}
+.card .cu{padding:44px 52px}.card h2{font:800 66px/1.1 M;letter-spacing:-1px}
+/* web01: negro y rojo */
+.negro{background:#101010;color:#fff;font-family:M;font-weight:600}
+.negro .velo{background:linear-gradient(#101010d9,#10101000 25%,#10101000 40%,#101010f2 80%)}
+.negro h1{font-style:italic;text-transform:uppercase;letter-spacing:0;font-size:84px}.negro h1 em{color:#E5C16C}
+.negro img[src*=diego]{object-position:80% 50%}.negro .logo{color:#E41C1C}.negro .logo small{color:#fff}.negro.full .logo{color:#fff}
+.negro .tag{background:#E41C1C;border-radius:0;text-transform:uppercase;letter-spacing:2px}
+.negro .btn{background:#E41C1C;border-radius:8px}
+.negro .emblema{width:380px;margin-bottom:60px}
+.paso{position:absolute;left:80px;right:80px;display:flex;gap:40px;align-items:center;background:#1C1C1C;border-left:10px solid #E41C1C;padding:36px 44px;height:200px}
+.paso b{font:italic 800 80px M;color:#E5C16C}.paso span{font-size:40px;font-weight:800;line-height:1.3}
+</style><body><script>
+const W='../../web02/img/', U='../../web01/img/', L='img/';
+const logo='<div class="logo">DZ<small>Reparaciones<br>agrícolas</small></div>';
+const tel='(03564) 15576893', lugar='Parque Industrial · San Francisco, Córdoba';
+const full=(img,tag,a,b,p,cls='')=>`<section class="esc full ${cls}"><img class="foto" src="${img}"><div class="velo"></div>${logo}<div class="txt">${tag?`<span class="tag">${tag}</span>`:''}<h1>${a}<em>${b}</em></h1>${p?`<p>${p}</p>`:''}</div></section>`;
+const fin=(c,a,b,extra='')=>`<section class="esc fin ${c}">${extra||logo}<h1>${a}<em>${b}</em></h1><div class="btn">Quiero mi presupuesto</div><div class="tel">${tel}</div><p>${lugar}</p></section>`;
+const card=(img,h,p)=>`<section class="esc oro">${logo}<div class="card"><div class="ph"><img class="foto" src="${W}servicios/${img}.webp"></div><div class="cu"><h2>${h}</h2><p>${p}</p></div></div></section>`;
+const lista=a=>a.map((t,i)=>`<li><b>0${i+1}</b>${t}</li>`).join('');
+
+const V={
+'1-embolsadoras':[
+ full(L+'hero.webp','','Si es del campo,','lo arreglamos.','Reparación de maquinaria agrícola en San Francisco, Córdoba.'),
+ `<section class="esc crema">${logo}<img class="maq" src="${W}maquina-embolsadora.webp"><div class="txt"><span class="tag">Nuestra especialidad</span><h1>Reparación de embolsadoras<em>para que no pares<br>en cosecha</em></h1></div></section>`,
+ `<section class="esc crema">${logo}<div class="tit"><h1>Revisamos<em>cada parte</em></h1></div><ul class="lista">${lista(['Túnel, sinfín y rotor','Frenos y tensión de la bolsa','Hidráulica, rodados y chasis','Soldadura y refuerzos','Revisión antes de la campaña'])}</ul></section>`,
+ fin('crema','Mandanos una foto','o un audio')],
+'2-servicios':[
+ `<section class="esc oro fin">${logo}<h1 style="font-size:84px;color:#1B1B1B">Todo lo del campo,<em style="color:#B5171F">en un mismo taller</em></h1></section>`,
+ card('extractoras','Extractoras','Reparación para sacar el grano de la bolsa sin demoras.'),
+ card('sembradoras','Sembradoras','Reparación y puesta en condiciones antes de sembrar.'),
+ card('tolvas','Tolvas y acoplados','Arreglos de estructura, rodados y descarga.'),
+ card('pulverizadoras','Pulverizadoras','Reparación para llegar a tiempo a cada aplicación.'),
+ card('soldadura','Soldadura e hidráulica','Fisuras, refuerzos, pérdidas de aceite y piezas que ya no dan más.'),
+ fin('crema','Contanos qué le pasa','a tu máquina')],
+'3-diego':[
+ full(U+'hero-campo.jpg','Taller y trabajos a campo','¿Se te rompió','en el lote?','Vamos hasta donde está la máquina.','negro'),
+ full(L+'diego.jpg','Atención directa','Hablás directo','con Diego Zulberti','Quien te atiende es quien revisa tu máquina.','negro'),
+ `<section class="esc negro">${logo}<div class="tit"><h1>Tres pasos,<em>sin vueltas</em></h1></div>${['Nos contás qué pasa, con una foto o un audio','Diagnóstico y presupuesto antes de tocar nada','Reparamos, probamos y entregamos'].map((t,i)=>`<div class="paso" style="top:${560+i*236}px"><b>0${i+1}</b><span>${t}</span></div>`).join('')}</section>`,
+ fin('negro','Si es del campo,','lo arreglamos',`<img class="emblema" src="${U}logo.png">`)]
+};
+const n=location.hash.slice(1);
+document.body.innerHTML=V[n].join('');
+const S=[...document.querySelectorAll('.esc')];
+// duración de cada placa en segundos
+const dur={'1-embolsadoras':[3,3,3.6,3.4],'2-servicios':[2,2.3,2.3,2.3,2.3,2.3,3.2],'3-diego':[2.8,3.2,3.8,3.4]}[n];
+const ini=dur.map((_,i)=>dur.slice(0,i).reduce((a,b)=>a+b,0));
+window.TOTAL=dur.reduce((a,b)=>a+b);
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+window.render=t=>S.forEach((s,i)=>{
+ const u=t-ini[i]; s.style.visibility=u>=0?'visible':'hidden';
+ s.style.clipPath=i?`inset(0 0 0 ${100-100*ease(u/.45)}%)`:'none';
+ s.querySelectorAll('.foto,.maq').forEach(f=>f.style.transform=`scale(${1+.018*Math.max(0,u)})`);
+ const a=s.querySelectorAll('.txt>*,.tit>*,.lista li,.paso,.cu>*,.fin>:not(.logo,.emblema)');
+ // la primera placa ya arranca completa: es la miniatura
+ a.forEach((el,k)=>{const q=i?ease((u-.2-k*.13)/.5):1;el.style.opacity=q;el.style.transform=`translateY(${(1-q)*44}px)`});
+});
+</script>
