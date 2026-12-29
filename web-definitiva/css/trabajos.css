@@ -6,13 +6,11 @@
 .sec.band#trabajos .tr-cab .lead{margin:0;max-width:42ch;font:500 clamp(1rem,.95rem + .25vw,1.125rem)/1.65 var(--f-display);color:#BFBFBF}
 .car-ctrl{display:none;gap:.75rem}
 @media (min-width:48rem){.tr-cab{grid-template-columns:1fr auto;align-items:end}.js .car-ctrl{display:flex}}
-.car-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:50%;background:transparent;color:var(--c-bg);cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),opacity .3s var(--ease)}
-.car-btn svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.car-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:50%;background:transparent;color:var(--c-bg);cursor:pointer;transition:background-color .6s var(--ease),color .6s var(--ease),opacity .3s var(--ease)}
+.car-btn svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .car-btn:disabled{opacity:.3;cursor:default}
 @media (hover:hover){
   .car-btn:not(:disabled):hover{background:var(--c-surface);color:var(--c-ink)}
-  .car-btn[data-prev]:not(:disabled):hover svg{transform:translateX(-3px)}
-  .car-btn[data-next]:not(:disabled):hover svg{transform:translateX(3px)}
 }
 
 /* La pista va de borde a borde; la primera tarjeta queda alineada con el título */
