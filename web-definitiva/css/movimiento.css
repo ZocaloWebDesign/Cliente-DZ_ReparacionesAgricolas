@@ -107,3 +107,20 @@ main>.marcas{background:var(--c-bg);border:0}
 .home main>.hero~section{position:relative;z-index:1}
 .home main>.hero~.cierre{z-index:2}
 .home #embolsadoras.sec{background:var(--c-bg);box-shadow:0 -18px 40px -8px rgb(0 0 0 / .45)}
+
+/* Responsive: celular vertical (WhatsApp flotante no tapa botones; tildes alineadas) */
+@media (max-width:39.99rem){
+  .hero.hero--full{min-height:100svh;padding-bottom:5.5rem}
+  #embolsadoras .checks li::before{top:.9rem}
+}
+/* Celular acostado: título, texto y botones entran en la primera pantalla */
+@media (orientation:landscape) and (max-height:31.25rem){
+  .hero.hero--full{min-height:100svh;justify-content:flex-end;padding:var(--header-h) 0 1rem}
+  .hero--full h1{font-size:clamp(1.75rem,11svh,2.75rem);margin-bottom:.5rem}
+  .hero--full .lead{font-size:.9375rem;max-width:28rem}
+  .hero--full .solo-grande{display:none}
+  .hero--full .actions{margin-block:.75rem 0}
+  .hero--full .btn{min-height:44px}
+  .v3 .hero--full .hero-media::after,.hero--full .hero-media::after{background:linear-gradient(to right,rgb(18 16 12 / .85),rgb(18 16 12 / .6) 40%,transparent 72%)}
+  .hero--full .hero-media img{object-position:50% 35%}
+}
