@@ -81,3 +81,87 @@ body:not(.home) header.cab{background:#fff}
 #casos .sec-head h2,#casos .sec-head h2 em,#casos .sec-head .eyebrow{margin-inline:0;text-align:left}
 @media (min-width:52rem){.galeria figure{height:clamp(10rem,calc((100svh - 22rem)/2),19rem)}}
 html{scroll-padding-top:0}
+
+/* Encabezado transparente */
+body:not(.home) header.cab{background:transparent;backdrop-filter:none;border-bottom:0}
+body:not(.home) header.cab.sobre-oscuro{color:#fff}
+body:not(.home) header.cab.sobre-oscuro :is(.cotizar,.cab-btn){border-color:rgb(255 255 255 / .55)}
+header.cab.sobre-oscuro .logo{color:#fff}
+
+/* Señales: más compacta, título chico en dorado y botón que cambia de color */
+#senales.sec{min-height:0;display:block;padding-block:3rem}
+#senales.sec>.wrap{margin-inline:auto;gap:2rem}
+#senales h2{font-size:clamp(1.5rem,1rem + 1.4vw,2.25rem)}
+#senales .eyebrow{color:var(--c-gold)}
+#senales .lead{font-size:1rem}
+#senales .checks li{padding-block:.55rem;font-size:.9375rem}
+#senales .note{font-size:.8125rem;margin-bottom:0}
+#senales .btn--primary{transition:background-color .25s,color .25s}
+#senales .btn--primary:hover,#senales .btn--primary:focus-visible{background:var(--c-gold);color:#1B1B1B}
+
+/* Casos en carrusel */
+.car2-ctrl{display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:.75rem}
+.car-btn2{width:3rem;height:3rem;border-radius:50%;border:1px solid rgb(255 255 255 / .4);background:transparent;color:#fff;font-size:1.25rem;cursor:pointer}
+.car-btn2:hover:not(:disabled){background:var(--c-gold);border-color:var(--c-gold);color:#1B1B1B}
+.car-btn2:disabled{opacity:.3;cursor:default}
+.galeria{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria figure{flex:0 0 min(85%,36rem);aspect-ratio:4/3;height:auto;scroll-snap-align:start}
+@media (min-width:52rem){.galeria figure{flex-basis:calc((100% - 2rem)/2.4);aspect-ratio:4/3;height:auto;max-height:calc(100svh - 20rem)}}
+
+/* Señales: 40% más grande en compu */
+@media (min-width:64rem){
+  #senales.sec{min-height:36.75rem;display:flex;align-items:center;padding-block:2.35rem}
+  #senales h2{font-size:clamp(2rem,1.2rem + 1.9vw,3rem)}
+  #senales .eyebrow{font-size:1rem}
+  #senales .lead{font-size:1.2rem}
+  #senales .checks li{padding-block:.95rem;font-size:1.125rem}
+  #senales .note{font-size:.9375rem}
+  #senales .btn--primary{font-size:1.0625rem;min-height:3.5rem}
+}
+#casos .sec-head .casos-texto{color:#CFCFCF;max-width:46rem;margin:.75rem 0 0;font-size:1.0625rem;line-height:1.6}
+
+/* Primera sección partida al medio: texto en una mitad, foto a toda altura en la otra */
+.hero{display:block;padding:0;min-height:100svh}
+.hero>.wrap{width:100%;max-width:none;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:100svh;align-items:stretch}
+.hero>.wrap>div:first-child{align-self:center;padding:calc(var(--header-h) + 1rem) clamp(1.5rem,4vw,4rem) 2rem max(1.25rem,calc((100vw - var(--container))/2))}
+.hero h1{font-size:clamp(2rem,1rem + 2.6vw,3.75rem)}
+.hero .lead{font-size:1.125rem}
+.hero .foto{position:relative;height:auto;min-height:100%;aspect-ratio:auto;border-radius:0}
+.hero .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero .foto::after{content:"";position:absolute;inset:0 0 auto;height:9rem;background:linear-gradient(rgb(255 255 255 / .92),rgb(255 255 255 / .65) 55%,transparent)}
+@media (max-width:51.99rem){
+  .hero>.wrap{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:100svh}
+  .hero>.wrap>div:first-child{order:2;align-self:center;padding:.75rem 1.25rem 1rem}
+  .hero .foto{order:1;height:auto}
+  .hero .miga,.hero .note{display:none}
+  .hero h1{font-size:1.75rem}
+  .hero .lead{font-size:.9375rem}
+}
+
+/* Señales: 20% más grande */
+@media (min-width:64rem){
+  #senales.sec{min-height:44.1rem}
+  #senales h2{font-size:clamp(2.25rem,1.4rem + 2.2vw,3.5rem)}
+  #senales .lead{font-size:1.35rem}
+  #senales .checks li{padding-block:1.2rem;font-size:1.2rem}
+  #senales .note{font-size:1rem}
+}
+
+/* Casos: debajo de cada foto, qué se puede arreglar */
+.galeria figure,.galeria figure:nth-child(n){aspect-ratio:auto;max-height:none;overflow:visible;background:none;flex:0 0 min(82%,24rem)}
+.galeria .marco{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:#2a2a2a}
+.galeria .modelo{position:absolute;left:.6rem;bottom:.6rem;padding:.25rem .7rem;border-radius:var(--radius-pill);background:rgb(16 16 16 / .8);color:#fff;font-size:.8125rem;font-weight:700}
+.galeria figcaption,.galeria figure figcaption{position:static;padding:.9rem .25rem 0;background:none;border-radius:0;color:#fff;font-weight:500}
+.galeria figcaption h3{margin:0 0 .35rem;color:var(--c-gold);font-size:1.25rem}
+.galeria figcaption p{margin:0;color:#CFCFCF;font-size:.9375rem;line-height:1.5}
+@media (min-width:52rem){.galeria figure,.galeria figure:nth-child(n){flex-basis:calc((100% - 2rem)/3);height:auto}}
+
+/* Señales: cubre toda la pantalla */
+#senales.sec{min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--header-h) + .5rem) 1.5rem}
+/* Menú en blanco cuando pasa sobre la foto de la primera sección */
+@media (min-width:52rem){body:not(.home) header.cab.sobre-foto :is(.cab-menu,.cotizar){color:#fff;text-shadow:0 1px 6px rgb(0 0 0 / .6)}body:not(.home) header.cab.sobre-foto .cotizar{border-color:rgb(255 255 255 / .6)}}
+
+/* Preguntas frecuentes: también cubre toda la pantalla */
+#preguntas.sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--header-h) + .5rem) 1.5rem}
+#preguntas.sec>.wrap{width:min(100% - 2.5rem,var(--container))}

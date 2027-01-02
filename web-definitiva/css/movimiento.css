@@ -93,3 +93,17 @@
 #datos.sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 #datos.sec>.wrap{width:min(100% - 2.5rem,var(--container))}
 main>.marcas + .sec{border-top:0}
+/* Marquesina del color de Servicios y Tres pasos en blanco, sin bordes */
+main>.marcas{background:var(--c-bg);border:0}
+#como.sec{background:#fff;border:0}
+/* Trabajos: Consultar debajo de la pregunta, con un poco más de aire */
+#trabajos .tr-consulta{flex-direction:column;align-items:flex-start;justify-content:flex-start;margin-top:1.25rem}
+#trabajos.sec.band{padding-bottom:2.5rem}
+/* Servicios: menos aire arriba, más abajo y soldadura más grande */
+#servicios.sec{justify-content:flex-start;padding-block:calc(var(--header-h) + 1.25rem)}
+#servicios .serv.serv--wide{min-height:15rem}
+/* La portada queda quieta y la sección siguiente sube por encima */
+.home main>.hero{position:sticky;top:0;z-index:0}
+.home main>.hero~section{position:relative;z-index:1}
+.home main>.hero~.cierre{z-index:2}
+.home #embolsadoras.sec{background:var(--c-bg);box-shadow:0 -18px 40px -8px rgb(0 0 0 / .45)}
