@@ -15,3 +15,81 @@
   @media (max-width:59.99rem){.js .cab-menu.open li{--lag:-8px;animation:asienta .2s var(--ease) calc(.35s + var(--i,0) * 60ms) backwards}}
 }
 @keyframes asienta{from{translate:0 var(--lag,8px)}}
+
+/* Inicio en celular: foto completa, sin tinte azul ni fondo verde */
+@media (max-width:39.99rem){
+  .v3 .hero--full .hero-media picture{display:block;height:100%}
+  .v3 .hero--full .hero-media img{height:100%;object-position:50% 0}
+  .v3 .hero--full .hero-media::before{display:none}
+  .v3 .hero--full .hero-media::after{background:linear-gradient(to bottom,rgb(0 0 0 / .4),transparent 16%,transparent 44%,rgb(0 0 0 / .55) 60%,rgb(0 0 0 / .72))}
+}
+@media (max-width:39.99rem){ .hero--full .solo-grande{display:none} }
+
+/* Trabajos: la sección entera entra en una pantalla */
+#trabajos.sec.band{padding-block:calc(var(--header-h) + .5rem) 1rem}
+#trabajos .tr-cab{margin-bottom:1rem;gap:.75rem}
+#trabajos .tr-cab h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.25rem);margin-bottom:.25rem}
+#trabajos .tr-card{width:min(72vw,21rem)}
+#trabajos .tr-card a{height:clamp(17rem,calc(100svh - 22rem),28rem)}
+#trabajos .tr-txt{padding:var(--s-2)}
+#trabajos .tr-desc{margin-bottom:var(--s-2)}
+#trabajos .tr-puntos{margin-top:.5rem}
+#trabajos .tr-consulta{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:.5rem;gap:.75rem}
+#trabajos .tr-consulta p{font-size:1rem}
+@media (max-width:47.99rem){
+  #trabajos .tr-card a{height:clamp(17rem,calc(100svh - 25rem),26rem)}
+}
+
+/* Todas las secciones: una por pantalla */
+:is(#embolsadoras,#servicios,#nosotros).sec{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-block:calc(var(--header-h) + .5rem) 1rem}
+:is(#embolsadoras,#servicios,#nosotros).sec>.wrap{width:min(100% - 2.5rem,var(--container))}
+:is(#embolsadoras,#servicios,#nosotros) h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.25rem)}
+:is(#datos,#servicios) .sec-head{margin-bottom:1.25rem}
+#servicios .sec-head .eyebrow{margin-bottom:.25rem}
+#datos.sec{padding-block:calc(var(--header-h) + .5rem) 1.5rem}
+#datos h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.25rem)}
+#datos .entrada{margin-bottom:2rem}
+#servicios .actions{margin-top:1rem}
+#servicios .serv{padding:1rem}
+#servicios .serv p{font-size:.875rem;line-height:1.4}
+@media (min-width:64rem){
+  #servicios .serv,#servicios .serv--wide{min-height:calc((100svh - 19rem)/3)}
+  #servicios .serv--top{min-height:0}
+  #nosotros .sec-head{margin-bottom:1.5rem}
+}
+@media (max-width:39.99rem){
+  :is(#embolsadoras,#datos,#servicios,#nosotros) h2{font-size:1.5rem}
+  #embolsadoras .split{gap:1rem}
+  #embolsadoras .checks li{padding-block:.4rem}
+  #embolsadoras .maquina{max-width:min(16rem,28svh)}
+  #datos .entrada{gap:2rem;margin-bottom:1rem}
+  #datos .lead{font-size:.9375rem}
+  #datos .datos{gap:.6rem}
+  #datos .dato{display:grid;grid-template-columns:5.5rem 1fr;gap:.75rem;align-items:center;padding:.75rem 1rem}
+  #datos .dato strong{font-size:1.75rem;margin:0}
+  #datos .dato p{margin:0;font-size:.8125rem;line-height:1.35}
+  #servicios .servs{grid-template-columns:1fr 1fr;gap:.6rem}
+  #servicios .serv{min-height:calc((100svh - 22rem)/4)}
+  #servicios .serv--top,#servicios .serv--wide{grid-column:1/-1}
+  #servicios .serv h3{font-size:1rem;margin:0}
+  #servicios .serv p:not(.eyebrow){display:none}
+  #nosotros .sec-head{margin-bottom:1rem}
+  #nosotros .duo{gap:.6rem}
+  #nosotros .duo-info{gap:.6rem;padding:1.1rem}
+  #nosotros .duo-info p{font-size:.875rem}
+  #nosotros .duo-info .checks li{padding-block:.35rem}
+  #nosotros .duo-info .checks li::before{top:.75rem}
+  #nosotros .duo-foto{min-height:11rem}
+}
+@media (max-width:39.99rem){ #servicios .serv.serv--top{min-height:9.5rem} #servicios .serv--top .eyebrow{margin:0} }
+@media (max-width:39.99rem){
+  #datos.sec{padding-block:var(--header-h) .5rem}
+  #datos .entrada{gap:1.5rem;margin-bottom:.5rem}
+  #datos .sec-head .eyebrow{margin-bottom:.25rem}
+  #datos .datos{gap:.4rem}
+  #datos .dato{padding:.4rem 1rem}
+}
+/* La sección del tractor ocupa justo un scroll */
+#datos.sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+#datos.sec>.wrap{width:min(100% - 2.5rem,var(--container))}
+main>.marcas + .sec{border-top:0}

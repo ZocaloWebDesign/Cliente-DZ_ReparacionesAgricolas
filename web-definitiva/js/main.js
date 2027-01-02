@@ -1,6 +1,6 @@
 // ===== COMPLETAR =====
 // WhatsApp con código de país, sin + ni espacios. Ejemplo de formato: 549XXXXXXXXXX
-const WHATSAPP = "";
+const WHATSAPP = "5493564576893";
 // =====================
 
 // Botones de presupuesto: mensaje según la página (data-msg del body o del propio enlace)

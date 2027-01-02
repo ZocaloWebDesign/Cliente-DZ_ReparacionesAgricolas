@@ -1,0 +1,22 @@
+/* Marquesina de marcas */
+.marquesina{width:min(100% - 2.5rem,72rem);margin-inline:auto;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq-pista{display:flex;width:max-content;animation:marquesina 40s linear infinite}
+.marq-pista ul{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.marq-pista li{padding-right:4rem}
+.marq-pista img{height:1.75rem;width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.85}
+.marq-pista .m-johndeere,.marq-pista .m-massey,.marq-pista .m-mainero{height:3rem}
+.marq-pista .m-caseih,.marq-pista .m-pauny{height:2.25rem}
+.marq-pista .m-agrometal,.marq-pista .m-newholland{height:1.5rem}
+.marq-pista .m-johndeere{filter:none}
+@keyframes marquesina{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq-pista{animation:none}}
+main>.marcas{position:relative;z-index:2;background:#fff;padding-block:var(--s-4)}
+main>.marcas .marq-pista img{filter:brightness(0);opacity:.6}
+main>.marcas .marq-pista .m-johndeere{filter:invert(1)}
+
+/* Marquesina de punta a punta, como división entre secciones */
+main>.marcas{border-block:1px solid rgb(0 0 0 / .14)}
+main>.marcas .marquesina{width:100%;-webkit-mask-image:none;mask-image:none}
+main>.marcas .marq-pista{animation-duration:45s}
+@keyframes marquesina{to{transform:translateX(-25%)}}
+

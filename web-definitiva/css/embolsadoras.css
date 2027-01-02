@@ -1,0 +1,83 @@
+/* Página de embolsadoras: encabezado blanco */
+body:not(.home) header.cab{background:#fff}
+/* Partes que se reparan, dentro de la primera sección, sobre foto del taller */
+.hero .partes{grid-column:1/-1;border-radius:var(--radius-lg);padding:clamp(1.25rem,3vw,2rem)}
+.hero .partes h2{margin:0 0 1rem;color:#fff;font-size:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.hero .partes .card{background:#fff;color:var(--c-ink);padding:1rem}
+.hero .partes .card h3{font-size:1.0625rem;margin-bottom:.35rem}
+.hero .partes .card p{margin:0;font-size:.875rem;line-height:1.45}
+@media (max-width:39.99rem){
+  .hero .partes .grid{grid-template-columns:1fr 1fr;gap:.6rem}
+  .hero .partes .card{padding:.75rem}
+  .hero .partes .card h3{font-size:.9375rem;margin:0}
+  .hero .partes .card p{display:none}
+}
+#preguntas.sec{background:#fff}
+
+/* Las seis partes en una fila, con sombra dorada y volumen al pasar el mouse */
+.hero .partes .card{border:0;box-shadow:0 10px 24px -6px rgb(214 168 50 / .75);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media (min-width:64rem){
+  .hero .partes .grid{grid-template-columns:repeat(6,1fr);gap:.75rem}
+  .hero .partes .card{padding:.85rem}
+  .hero .partes .card h3{font-size:.9375rem}
+  .hero .partes .card p{font-size:.8125rem}
+}
+@media (hover:hover){.hero .partes .card:hover{transform:translateY(-10px) scale(1.06);box-shadow:0 22px 40px -8px rgb(232 184 58 / .95);position:relative;z-index:2}}
+
+/* Señales de alerta: completa la pantalla */
+#senales.sec{min-height:100svh;display:flex;align-items:center}
+#senales.sec>.wrap{width:min(100% - 2.5rem,var(--container))}
+
+/* Casos: galería de fotos */
+#casos.sec{background:#1E1E1E;border-top:0;min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--header-h) + 1rem) 1.5rem}
+#casos.sec>.wrap{width:min(100% - 2.5rem,var(--container))}
+#casos .sec-head{margin-bottom:1.25rem;text-align:center}
+#casos .sec-head h2,#casos .sec-head h2 em{color:#fff;margin-inline:auto;max-width:none}
+#casos .sec-head .eyebrow{color:var(--c-gold)}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.galeria figure{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:#2a2a2a}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.galeria figcaption{position:absolute;left:.6rem;bottom:.6rem;padding:.25rem .7rem;border-radius:var(--radius-pill);background:rgb(16 16 16 / .8);color:#fff;font-size:.8125rem;font-weight:700}
+@media (min-width:52rem){
+  .galeria{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .galeria figure{aspect-ratio:auto;height:clamp(12rem,calc((100svh - 17rem)/2),19rem)}
+}
+@media (hover:hover){.galeria figure:hover img{transform:scale(1.06)}}
+#casos .sec-head{max-width:none;margin-inline:0}
+
+/* Primera sección: presentación y partes en una sola pantalla, sin foto de fondo en las tarjetas */
+.hero{min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--header-h) + .75rem) 1rem}
+.hero>.wrap{width:min(100% - 2.5rem,var(--container));row-gap:1rem;align-items:center}
+.hero h1{font-size:clamp(1.75rem,1rem + 1.8vw,2.75rem);line-height:1.08;margin-bottom:.75rem}
+.hero .lead{font-size:1rem;margin-bottom:1rem}
+.hero .note{margin-bottom:0}
+.hero .miga{margin-bottom:.5rem}
+.hero .foto{aspect-ratio:auto;height:clamp(14rem,calc(100svh - 23rem),30rem)}
+.hero .partes{background:none;padding:0;border-radius:0}
+.hero .partes h2{color:var(--c-ink);margin-bottom:.6rem;font-size:1.25rem}
+@media (max-width:39.99rem){
+  .hero{align-items:flex-start}
+  .hero>.wrap{row-gap:.75rem;gap:.75rem}
+  .hero .miga,.hero .note{display:none}
+  .hero h1{font-size:1.6rem;margin-bottom:.4rem}
+  .hero .lead{font-size:.875rem;margin-bottom:.6rem}
+  .hero .actions{gap:.5rem;flex-wrap:nowrap;margin:0}
+  .hero .actions .btn{font-size:.8125rem;min-height:2.75rem;padding-block:.4rem}
+  .hero .foto{height:clamp(7rem,calc(100svh - 38rem),14rem)}
+  .hero .partes .grid{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .hero .partes .card{padding:.5rem;display:grid;align-content:center;min-height:3.75rem;text-align:center}
+  .hero .partes .card h3{font-size:.75rem;line-height:1.25}
+}
+
+/* Señales de alerta en rojo */
+#senales.sec{background:var(--c-accent);border-top:0}
+#senales,#senales h2,#senales h2 em,#senales .eyebrow,#senales .lead,#senales .note,#senales li,#senales li strong{color:#fff}
+#senales .checks li{border-color:rgb(255 255 255 / .3)}
+#senales .checks li::before{border-color:#fff}
+#senales .btn--primary{background:#fff;color:var(--c-accent)}
+
+/* Casos: título alineado a la izquierda */
+#casos .sec-head{text-align:left}
+#casos .sec-head h2,#casos .sec-head h2 em,#casos .sec-head .eyebrow{margin-inline:0;text-align:left}
+@media (min-width:52rem){.galeria figure{height:clamp(10rem,calc((100svh - 22rem)/2),19rem)}}
+html{scroll-padding-top:0}
